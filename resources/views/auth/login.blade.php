@@ -8,6 +8,9 @@
         <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700">
             Se connecter
         </button>
-    </form>
 
-</x-layouts.auth>
+        <div class="mt-4 text-center">
+            <a href="{{ route('register') }}" class="text-indigo-600 hover:underline text-sm">Pas de compte ? S'inscrire</a>
+        </div>
+    </form>
+</x-auth-layout>
