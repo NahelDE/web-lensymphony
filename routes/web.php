@@ -80,6 +80,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('users', UserController::class)
         ->middleware('can:access-admin');
 
+
 });
 
 require __DIR__.'/auth.php'; // Routes d'authentification (Breeze/Fortify)
