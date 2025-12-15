@@ -1,6 +1,6 @@
 <x-layouts.app title="Accueil">
 
-    <h2 class="text-3xl font-bold mb-4 text-gray-800 dark:text-white">
+    <h2 class="text-3xl font-bold mb-4 text-gray-800">
         Bienvenue sur LenSymphony
     </h2>
 
