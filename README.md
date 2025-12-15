@@ -49,7 +49,6 @@ Ce tableau décrit la structure de la base de données de l'application web coll
 ' --- MCD : LenSymphony-Web ---
 hide circle
 skinparam classAttributeIconSize 0
-skinparam linetype ortho
 
 class User {
 nom: string
