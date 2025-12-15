@@ -1,37 +1,37 @@
 @extends('layouts.app')
 
-@section('titre', 'Nos Partitions')
+@section('title', 'Catalogue Complet des Partitions')
+
+@section('header')
+    <h1 class="font-semibold text-3xl text-gray-800 dark:text-gray-200 leading-tight">
+        Catalogue complet des Partitions
+    </h1>
+@endsection
 
 @section('content')
-    <h1 class="text-3xl font-extrabold text-gray-900 mb-4">
-        Toutes nos partitions
-    </h1>
+    <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">
+        Explorez toutes nos compositions
+    </h2>
 
-    <p class="mb-8 text-lg text-gray-600">
-        Retrouvez ici une liste complète des partitions que nous proposons sur notre site.
+    <p class="mb-8 text-gray-700 dark:text-gray-400">
+        Retrouvez la liste des {{ $partitions->count() }} partitions que nous proposons sur LenSymphony.
     </p>
 
     @if($partitions->count() > 0)
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
             @foreach($partitions as $partition)
+
                 <x-card-partition :partition="$partition" />
+
             @endforeach
         </div>
     @else
-        <div class="text-center p-12 bg-gray-50 border border-gray-200 rounded-xl shadow-inner">
-            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2-12H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2z" />
-            </svg>
-            <h3 class="mt-2 text-xl font-medium text-gray-900 dark:text-white">
-                Aucune partition disponible
-            </h3>
-            <p class="mt-1 text-gray-500 dark:text-gray-400">
-                Veuillez vérifier les filtres ou revenir plus tard.
+        <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
+            <p class="mt-4 text-gray-500 dark:text-gray-400 text-lg">
+                Aucune partition trouvée dans le catalogue.
             </p>
-            <a href="{{ route('partitions.index') }}" class="mt-6 inline-block text-base font-medium text-blue-600 hover:text-blue-500">
-                Actualiser la liste
-            </a>
         </div>
     @endif
-
 @endsection

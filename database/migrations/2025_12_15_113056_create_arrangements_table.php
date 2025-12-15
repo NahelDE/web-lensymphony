@@ -13,13 +13,17 @@ return new class extends Migration
     {
         Schema::create('arrangement', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('id_partition');
-            $table->unsignedBigInteger('id_instrument');
-            $table->string('nom', 100);
-            $table->timestamps();
 
-            $table->foreign('id_partition')->references('id')->on('partition')->onDelete('cascade');
-            $table->foreign('id_instrument')->references('id')->on('instrument')->onDelete('cascade');
+            $table->foreignId('id_partition')->constrained('partition');
+
+            $table->foreignId('id_arrangeur')->constrained('users');
+
+            $table->string('nom', 100);
+
+            $table->text('description')->nullable();
+            $table->string('fichier_audio', 255)->nullable(); // Le fichier audio n'est pas obligatoire dès la création
+
+            $table->timestamps();
         });
     }
 

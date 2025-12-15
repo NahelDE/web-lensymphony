@@ -9,16 +9,23 @@ use Illuminate\Http\Request;
 class PartitionController extends Controller
 {
     /**
-     * Affiche une liste de toutes les partitions.
+     * Affiche l'échantillon des 6 partitions (route '/')
+     * ou la liste complète (route '/partitions').
      *
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\View\View
      */
-    public function index()
+    public function index(Request $request)
     {
-        $partitions = Partition::all();
+        $query = Partition::with('createur');
 
-        return view('partitions', [
-            'partitions' => $partitions,
-        ]);
+        if ($request->routeIs('home')) {
+            $partitions = $query->take(6)->get();
+            return view('statics.accueil', compact('partitions'));
+        }
+
+        $partitions = $query->get();
+
+        return view('partitions', compact('partitions'));
     }
 }

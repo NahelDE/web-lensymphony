@@ -9,8 +9,20 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            UserSeeder::class,       // On crée d’abord les utilisateurs
-            PartitionSeeder::class,  // Puis les partitions
+            UserSeeder::class,
+            InstrumentSeeder::class,
+        ]);
+
+        $this->call([
+            PartitionSeeder::class,
+        ]);
+
+        $this->call([
+            ArrangementSeeder::class,
+        ]);
+
+        $this->call([
+            CommentaireSeeder::class,
         ]);
     }
 }

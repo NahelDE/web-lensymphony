@@ -13,15 +13,17 @@ return new class extends Migration
     {
         Schema::create('commentaire', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('id_user');
-            $table->unsignedBigInteger('id_arrangement');
-            $table->string('contenu', 100);
-            $table->date('date');
-            $table->decimal('note', 2, 1);
-            $table->timestamps();
 
-            $table->foreign('id_user')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('id_arrangement')->references('id')->on('arrangement')->onDelete('cascade');
+            // Clés étrangères
+            $table->foreignId('id_user')->constrained('users');
+            $table->foreignId('id_arrangement')->constrained('arrangement');
+
+            // CHAMPS MANQUANTS DANS VOTRE BASE DE DONNÉES (À AJOUTER OU VÉRIFIER) :
+            $table->string('titre', 100); // Le champ qui cause l'erreur
+            $table->text('contenu');
+            $table->float('note', 2, 1); // DECIMAL(2, 1) pour les notes de 0.0 à 5.0
+
+            $table->timestamps();
         });
     }
 
