@@ -10,4 +10,3 @@ Route::view('/contact', 'statics.contact')->name('contact');
 Route::view('/partitions', 'partitions')->name('partitions');
 
 Route::get('/partitions', [PartitionController::class, 'index'])->name('partitions');
-Route::get('/test-auth-layout', function () {return view('auth.login');});

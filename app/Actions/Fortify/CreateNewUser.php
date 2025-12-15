@@ -5,7 +5,7 @@ namespace App\Actions\Fortify;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers
@@ -28,13 +28,12 @@ class CreateNewUser implements CreatesNewUsers
                 // Voici la règle stricte du PDF
                 Password::min(8)
                     ->mixedCase() // Majuscule + Minuscule
-                    ->numbers()   // Chiffre
-                    ->confirmed(),
+                    ->numbers(),   // Chiffre
             ],
         ])->validate();
 
         return User::create([
-            'nom' => $input['nom'],
+            'name' => $input['nom'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
             'role' => 'utilisateur', // Rôle par défaut [cite: 88]
