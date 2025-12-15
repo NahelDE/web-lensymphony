@@ -10,7 +10,6 @@ class PartitionSeeder extends Seeder
 {
     public function run(): void
     {
-        // Crée 20 partitions
         Partition::factory()->count(20)->create();
     }
 }

@@ -12,14 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('piste', function (Blueprint $table) {
-            $table->unsignedBigInteger('id_arrangement');
-            $table->unsignedBigInteger('id_instrument');
+            $table->foreignId('id_arrangement')->constrained('arrangement');
+            $table->foreignId('id_instrument')->constrained('instrument');
             $table->integer('numero_piste');
-            $table->timestamps();
 
             $table->primary(['id_arrangement', 'id_instrument']);
-            $table->foreign('id_arrangement')->references('id')->on('arrangement')->onDelete('cascade');
-            $table->foreign('id_instrument')->references('id')->on('instrument')->onDelete('cascade');
+
+            $table->timestamps();
         });
     }
 
