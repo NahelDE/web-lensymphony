@@ -1,8 +1,5 @@
-@extends('layouts.app')
+<x-layouts.app title="Contact">
 
-@section('title', 'Contact')
-
-@section('content')
     <h2 class="text-2xl font-bold mb-6">
         Contact
     </h2>
@@ -44,4 +41,5 @@
             </form>
         </x-card>
     </div>
-@endsection
+
+</x-layouts.app>

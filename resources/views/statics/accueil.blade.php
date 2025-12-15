@@ -1,11 +1,8 @@
-@extends('layouts.app')
+<x-layouts.app title="Accueil">
 
-@section('title', 'Accueil')
-{{--
-<x-layouts.app : title = "accueil"> #contenu </x-layouts.app>
-enlever section
---}}
-@section('content')
+    <h2 class="text-3xl font-bold mb-4 text-gray-800 dark:text-white">
+        Bienvenue sur LenSymphony
+    </h2>
 
     <div class="relative bg-gray-800 rounded-xl overflow-hidden shadow-2xl mb-12">
         <div class="relative z-10 p-10 lg:p-16 text-center">
@@ -29,10 +26,6 @@ enlever section
         </div>
     </div>
 
-    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
-        Commencez votre expérience musicale
-    </h2>
-
     <h3 class="text-2xl font-semibold mb-6 text-indigo-700 dark:text-indigo-400 border-b pb-2">
         Nos Partitions à la Une
     </h3>
@@ -46,12 +39,8 @@ enlever section
             @endforeach
 
         </div>
+        <br>
 
-        <div class="text-center mt-10">
-                @if(isset($partitionsTotal))
-                    (Catalogue complet : {{ $partitionsTotal }})
-                @endif
-        </div>
     @else
         <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
             <p class="mt-4 text-gray-500 dark:text-gray-400 text-lg">
@@ -60,16 +49,16 @@ enlever section
         </div>
     @endif
 
-    <hr class="my-12 border-gray-200 dark:border-gray-700">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+        Commencez votre expérience musicale
+    </h2>
 
-    <h3 class="text-2xl font-semibold mb-6 text-indigo-700 dark:text-indigo-400 border-b pb-2">
-        Fonctionnalités Clés
-    </h3>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
         <x-card title="Découvrir les partitions">
-            Consultez les partitions disponibles dans l’application.
+            <p class="text-gray-600 dark:text-gray-400">
+                Consultez instantanément toutes les partitions disponibles dans l’application. Une bibliothèque en constante évolution.
+            </p>
             <x-slot name="footer">
                 <a href="{{ route('partitions') }}" class="text-sm font-semibold text-blue-600 hover:text-blue-500 transition-colors dark:text-blue-400">
                     Accès libre et immédiat
@@ -99,4 +88,5 @@ enlever section
             </x-slot>
         </x-card>
     </div>
-@endsection
+
+</x-layouts.app>
