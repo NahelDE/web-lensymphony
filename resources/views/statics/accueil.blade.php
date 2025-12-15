@@ -4,10 +4,27 @@
         Bienvenue sur LenSymphony
     </h2>
 
-    <p class="mb-10 text-lg text-gray-600 dark:text-gray-400">
-        LenSymphony est une application web permettant de gérer,
-        arranger et écouter des partitions musicales au format MusicXML.
-    </p>
+    <div class="relative bg-gray-800 rounded-xl overflow-hidden shadow-2xl mb-12">
+        <div class="relative z-10 p-10 lg:p-16 text-center">
+
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight">
+                🎵 LenSymphony : L'Harmonie Numérique
+            </h1>
+
+            <p class="mb-8 text-xl text-gray-300 max-w-3xl mx-auto">
+                LenSymphony est une application web dédiée à la gestion,
+                à l'arrangement et à l'écoute de partitions musicales au format MusicXML.
+            </p>
+
+            <a href="{{ route('partitions') }}"
+               class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-bold rounded-full shadow-lg text-gray-900 bg-yellow-400 hover:bg-yellow-300 transition duration-300 transform hover:scale-105">
+                Explorer les Partitions
+                <svg class="ml-2 -mr-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </a>
+        </div>
+    </div>
 
     <h3 class="text-2xl font-semibold mb-6 text-indigo-700 dark:text-indigo-400 border-b pb-2">
         Nos Partitions à la Une
@@ -22,17 +39,7 @@
             @endforeach
 
         </div>
-
-        <div class="text-center mt-10">
-            <a href="{{ route('partitions') }}"
-               class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition">
-                Voir toutes les partitions &rarr;
-                {{-- Optionnel : si le contrôleur passe le compte total --}}
-                @if(isset($partitionsTotal))
-                    (Catalogue complet : {{ $partitionsTotal }})
-                @endif
-            </a>
-        </div>
+        <br>
 
     @else
         <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
@@ -42,32 +49,42 @@
         </div>
     @endif
 
-    <hr class="my-12 border-gray-200 dark:border-gray-700">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+        Commencez votre expérience musicale
+    </h2>
 
-    <h3 class="text-2xl font-semibold mb-6 text-indigo-700 dark:text-indigo-400 border-b pb-2">
-        Fonctionnalités Clés
-    </h3>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
         <x-card title="Découvrir les partitions">
-            Consultez les partitions disponibles dans l’application.
+            <p class="text-gray-600 dark:text-gray-400">
+                Consultez instantanément toutes les partitions disponibles dans l’application. Une bibliothèque en constante évolution.
+            </p>
             <x-slot name="footer">
-                Accès libre
+                <a href="{{ route('partitions') }}" class="text-sm font-semibold text-blue-600 hover:text-blue-500 transition-colors dark:text-blue-400">
+                    Accès libre et immédiat
+                </a>
             </x-slot>
         </x-card>
 
-        <x-card title="Créer un compte">
-            Inscrivez-vous pour accéder aux fonctionnalités avancées.
+        <x-card title="Créer un compte personnalisé">
+            <p class="text-gray-600 dark:text-gray-400">
+                Inscrivez-vous gratuitement pour sauvegarder vos favoris et accéder aux fonctionnalités avancées.
+            </p>
             <x-slot name="footer">
-                Inscription gratuite
+                <a href="#" class="text-sm font-semibold text-green-600 hover:text-green-500 transition-colors dark:text-green-400">
+                    Inscription rapide et gratuite
+                </a>
             </x-slot>
         </x-card>
 
-        <x-card title="Créer des arrangements">
-            Créez des arrangements musicaux personnalisés.
+        <x-card title="Créer des arrangements MusicXML">
+            <p class="text-gray-600 dark:text-gray-400">
+                Outillez-vous pour modifier et créer des arrangements musicaux personnalisés et les partager avec la communauté.
+            </p>
             <x-slot name="footer">
-                Réservé aux arrangeurs
+                <span class="text-sm font-semibold text-red-600 dark:text-red-400">
+                    Fonctionnalité réservée aux arrangeurs
+                </span>
             </x-slot>
         </x-card>
     </div>
