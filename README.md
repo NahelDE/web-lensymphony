@@ -192,5 +192,5 @@ instrument "1" <-- "*" piste : id_instrument
 |   Création blade et projet fonctionnel de base   |       Léo       |  #4   |
 |    Remplissage des pages statiques et routes     | Nahel & Maxence |  #6   |
 |         Migrations & Seeders & Eloquent          |      Nahel      |  #8   |
-|   Configuration du projet (db;.env;.gitignore)   |     Maxence     |  #5   |
+|   Configuration du projet (db;.env;.gitignore)   |      Nahel      |  #5   |
 | Tableau de répartition des tâches & présentation |       Léo       |  #7   |
