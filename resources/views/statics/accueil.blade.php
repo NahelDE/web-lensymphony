@@ -30,12 +30,44 @@
         Commencez votre expérience musicale
     </h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <h3 class="text-2xl font-semibold mb-6 text-indigo-700 dark:text-indigo-400 border-b pb-2">
+        Nos Partitions à la Une
+    </h3>
+
+    @if(isset($partitions) && $partitions->count() > 0)
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            @foreach($partitions as $partition)
+                <x-card-partition :partition="$partition" />
+            @endforeach
+
+        </div>
+
+        <div class="text-center mt-10">
+                @if(isset($partitionsTotal))
+                    (Catalogue complet : {{ $partitionsTotal }})
+                @endif
+        </div>
+
+    @else
+        <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
+            <p class="mt-4 text-gray-500 dark:text-gray-400 text-lg">
+                Aucune partition n'est encore disponible.
+            </p>
+        </div>
+    @endif
+
+    <hr class="my-12 border-gray-200 dark:border-gray-700">
+
+    <h3 class="text-2xl font-semibold mb-6 text-indigo-700 dark:text-indigo-400 border-b pb-2">
+        Fonctionnalités Clés
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
         <x-card title="Découvrir les partitions">
-            <p class="text-gray-600 dark:text-gray-400">
-                Consultez instantanément toutes les partitions disponibles dans l’application. Une bibliothèque en constante évolution.
-            </p>
+            Consultez les partitions disponibles dans l’application.
             <x-slot name="footer">
                 <a href="{{ route('partitions') }}" class="text-sm font-semibold text-blue-600 hover:text-blue-500 transition-colors dark:text-blue-400">
                     Accès libre et immédiat
