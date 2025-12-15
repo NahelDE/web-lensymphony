@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('note', 2, 1);
             $table->timestamps();
 
-            $table->foreign('id_user')->references('id')->on('user')->onDelete('cascade');
+            $table->foreign('id_user')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('id_arrangement')->references('id')->on('arrangement')->onDelete('cascade');
         });
     }

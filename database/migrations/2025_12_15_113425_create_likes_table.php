@@ -18,7 +18,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->primary(['id_user', 'id_arrangement']);
-            $table->foreign('id_user')->references('id')->on('user')->onDelete('cascade');
+            $table->foreign('id_user')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('id_arrangement')->references('id')->on('arrangement')->onDelete('cascade');
         });
     }

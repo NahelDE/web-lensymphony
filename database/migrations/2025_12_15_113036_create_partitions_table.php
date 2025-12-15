@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('categorie', 100);
             $table->timestamps();
 
-            $table->foreign('id_createur')->references('id')->on('user')->onDelete('cascade');
+            $table->foreign('id_createur')->references('id')->on('users')->onDelete('cascade');
         });
     }
 
