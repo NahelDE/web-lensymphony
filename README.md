@@ -50,7 +50,6 @@ Ce tableau décrit la structure de la base de données de l'application web coll
 ' --- MCD : LenSymphony-Web ---
 hide circle
 skinparam classAttributeIconSize 0
-skinparam linetype ortho
 
 class User {
 nom: string
@@ -192,5 +191,5 @@ instrument "1" <-- "*" piste : id_instrument
 |   Création blade et projet fonctionnel de base   |       Léo       |  #4   |
 |    Remplissage des pages statiques et routes     | Nahel & Maxence |  #6   |
 |         Migrations & Seeders & Eloquent          |      Nahel      |  #8   |
-|   Configuration du projet (db;.env;.gitignore)   |     Maxence     |  #5   |
+|   Configuration du projet (db;.env;.gitignore)   |      Nahel      |  #5   |
 | Tableau de répartition des tâches & présentation |       Léo       |  #7   |
