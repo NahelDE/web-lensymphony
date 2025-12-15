@@ -2,9 +2,6 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-{{--
-    <title>@yield('title', 'LenSymphony')</title>
---}}
     <title> {{ $title ?? "page" }} </title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -14,7 +11,7 @@
 <x-navbar />
 
 <main class="flex-grow container mx-auto px-6 py-8">
-    @yield('content') {{-- mettre slot à la place du yield --}}
+    {{ $slot }}
 </main>
 
 <x-footer />

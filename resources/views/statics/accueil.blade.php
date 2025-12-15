@@ -1,11 +1,5 @@
-@extends('layouts.app')
+<x-layouts.app title="Accueil">
 
-@section('title', 'Accueil')
-{{--
-<x-layouts.app : title = "accueil"> #contenu </x-layouts.app>
-enlever section
---}}
-@section('content')
     <h2 class="text-3xl font-bold mb-4 text-gray-800 dark:text-white">
         Bienvenue sur LenSymphony
     </h2>
@@ -24,14 +18,12 @@ enlever section
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             @foreach($partitions as $partition)
-                {{-- L'appel <x-card-partition :partition="$partition" /> est correct --}}
                 <x-card-partition :partition="$partition" />
             @endforeach
 
         </div>
 
         <div class="text-center mt-10">
-            {{-- CORRECTION du texte du lien et ajout d'un compte total si la variable existe (ex: $partitionsTotal) --}}
             <a href="{{ route('partitions') }}"
                class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition">
                 Voir toutes les partitions &rarr;
@@ -79,4 +71,5 @@ enlever section
             </x-slot>
         </x-card>
     </div>
-@endsection
+
+</x-layouts.app>
