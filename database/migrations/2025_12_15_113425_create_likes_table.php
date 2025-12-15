@@ -12,14 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('like', function (Blueprint $table) {
-            $table->unsignedBigInteger('id_user');
-            $table->unsignedBigInteger('id_arrangement');
-            $table->boolean('est_like')->default(true);
-            $table->timestamps();
+            $table->foreignId('id_arrangement')->constrained('arrangement');
+            $table->foreignId('id_user')->constrained('users');
+            $table->boolean('est_like');
+            $table->primary(['id_arrangement', 'id_user']);
 
-            $table->primary(['id_user', 'id_arrangement']);
-            $table->foreign('id_user')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('id_arrangement')->references('id')->on('arrangement')->onDelete('cascade');
+            $table->timestamps();
         });
     }
 

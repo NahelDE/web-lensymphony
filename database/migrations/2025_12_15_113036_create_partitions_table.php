@@ -13,12 +13,16 @@ return new class extends Migration
     {
         Schema::create('partition', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('id_createur');
+
+            $table->foreignId('id_createur')->constrained('users');
+
             $table->string('nom', 100);
             $table->string('categorie', 100);
-            $table->timestamps();
 
-            $table->foreign('id_createur')->references('id')->on('users')->onDelete('cascade');
+            $table->text('description')->nullable(); // Utiliser TEXT ou VARCHAR(500)
+            $table->string('fichier_musicxml', 255); // Chemin du fichier (Non nullable si obligatoire)
+
+            $table->timestamps();
         });
     }
 
