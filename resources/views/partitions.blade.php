@@ -3,17 +3,17 @@
 @section('title', 'Catalogue Complet des Partitions')
 
 @section('header')
-    <h1 class="font-semibold text-3xl text-gray-800 dark:text-gray-200 leading-tight">
+    <h1 class="font-semibold text-3xl text-gray-800 leading-tight">
         Catalogue complet des Partitions
     </h1>
 @endsection
 
 @section('content')
-    <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">
         Explorez toutes nos compositions
     </h2>
 
-    <p class="mb-8 text-gray-700 dark:text-gray-400">
+    <p class="mb-8 text-gray-700">
         Retrouvez la liste des {{ $partitions->count() }} partitions que nous proposons sur LenSymphony.
     </p>
 
@@ -28,7 +28,7 @@
             @endforeach
         </div>
     @else
-        <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
+        <div class="text-center py-12 bg-gray-50rounded-lg">
             <p class="mt-4 text-gray-500 dark:text-gray-400 text-lg">
                 Aucune partition trouvée dans le catalogue.
             </p>
