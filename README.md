@@ -165,20 +165,20 @@ numero_piste: INT
 }
 
 ' Relations (Clés étrangères)
-user "1" <-- "*" partition : id_createur
+user "1" -- "*" partition : id_createur
 
-partition "1" <-- "*" arrangement : id_partition
+partition "1" -- "*" arrangement : id_partition
 
-user "1" <-- "*" commentaire : id_user
-arrangement "1" <-- "*" commentaire : id_arrangement
+user "1" -- "*" commentaire : id_user
+arrangement "1" -- "*" commentaire : id_arrangement
 
 ' Liens vers la table pivot LIKE
-arrangement "1" <-- "*" like : id_arrangement
-user "1" <-- "*" like : id_user
+arrangement "1" -- "*" like : id_arrangement
+user "1" -- "*" like : id_user
 
 ' Liens vers la table pivot PISTE
-arrangement "1" <-- "*" piste : id_arrangement
-instrument "1" <-- "*" piste : id_instrument
+arrangement "1" -- "*" piste : id_arrangement
+instrument "1" -- "*" piste : id_instrument
 @enduml
 ```
 

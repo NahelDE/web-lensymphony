@@ -1,4 +1,4 @@
-@props(['partition'])
+@props(['partition' => $partition])
 
 <div class="block bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 h-full">
 

@@ -1,7 +1,10 @@
 @extends('layouts.app')
 
 @section('title', 'Accueil')
-
+{{--
+<x-layouts.app : title = "accueil"> #contenu </x-layouts.app>
+enlever section
+--}}
 @section('content')
 
     <div class="relative bg-gray-800 rounded-xl overflow-hidden shadow-2xl mb-12">
