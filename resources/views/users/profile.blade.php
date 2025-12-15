@@ -61,7 +61,7 @@
 
                 {{-- Section Actions --}}
                 <div class="p-6 sm:px-10 py-6 bg-gray-800 flex justify-end">
-                    <a href="{{ url('profil/edit') }}"
+                    <a href="{{ url('profile/edit') }}"
                        class="px-6 py-2 border border-transparent text-base font-bold rounded-full text-white bg-indigo-600 hover:bg-indigo-700 transition duration-150 ease-in-out transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
                         Modifier le Profil
                     </a>
