@@ -1,7 +1,10 @@
 @extends('layouts.app')
 
 @section('title', 'Accueil')
-
+{{--
+<x-layouts.app : title = "accueil"> #contenu </x-layouts.app>
+enlever section
+--}}
 @section('content')
     <h2 class="text-3xl font-bold mb-4 text-gray-800 dark:text-white">
         Bienvenue sur LenSymphony
