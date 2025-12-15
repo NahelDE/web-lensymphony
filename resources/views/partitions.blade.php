@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('components.layouts.app')
 
 @section('title', 'Catalogue Complet des Partitions')
 
@@ -23,7 +23,7 @@
 
             @foreach($partitions as $partition)
 
-                <x-card-partition :partition="$partition" />
+                <x-card-partition :partition="$partition"/>
 
             @endforeach
         </div>

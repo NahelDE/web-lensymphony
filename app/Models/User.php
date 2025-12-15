@@ -31,7 +31,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'date_creation' => 'date',
-        'password' => 'hashed',
+        //'password' => 'hashed',
     ];
 
     public function partitions(): HasMany
