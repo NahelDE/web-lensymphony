@@ -19,8 +19,9 @@ class PartitionController extends Controller
     {
         $query = Partition::with('createur');
 
-        if ($request->routeIs('home')) {
+        if ($request->routeIs('accueil')) {
             $partitions = $query->take(6)->get();
+
             return view('statics.accueil', compact('partitions'));
         }
 
