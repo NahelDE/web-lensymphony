@@ -1,4 +1,4 @@
-<x-layout.app title="{{ Auth::user()->name }} - Profil">
+<x-layouts.app title="{{ Auth::user()->name }} - Profil">
 
     <div class="py-10">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
@@ -70,4 +70,4 @@
             </div>
         </div>
     </div>
-</x-layout.app>
+</x-layouts.app>

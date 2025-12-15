@@ -14,7 +14,7 @@ class ProfileController extends Controller
      */
     public function show()
     {
-        return view('users.show');
+        return view('users.profile');
     }
 
     /**
