@@ -19,7 +19,6 @@ class AppServiceProvider extends ServiceProvider
      * Bootstrap any application services.
      */
 
-
     public function boot(): void
     {
         // L'Admin passe outre toutes les restrictions

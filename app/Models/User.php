@@ -22,7 +22,6 @@ class User extends Authenticatable
         'date_creation',
         'role',
     ];
-
     /**
      * Les attributs cachés pour les sorties JSON.
      *
