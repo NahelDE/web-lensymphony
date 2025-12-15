@@ -12,7 +12,7 @@ class PartitionFactory extends Factory
 
     public function definition(): array
     {
-        $userId = User::inRandomOrder()->first()->id ?? User::factory()->create()->id;
+        $userId = User::where('role', 'arrangeur')->inRandomOrder()->first()->id;
         //where ("role","arrangeur")
 
         return [
