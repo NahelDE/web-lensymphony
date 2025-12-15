@@ -1,12 +1,15 @@
-<x-layouts.app title="Catalogue Complet des Partitions">
+@extends('components.layouts.app')
 
-    <x-slot name="header">
-        <h1 class="font-semibold text-3xl text-gray-800 dark:text-gray-200 leading-tight">
-            Catalogue complet des Partitions
-        </h1>
-    </x-slot>
+@section('title', 'Catalogue Complet des Partitions')
 
-    <h2 class="text-2xl font-bold mb-6 text-gray-800 ">
+@section('header')
+    <h1 class="font-semibold text-3xl text-gray-800 leading-tight">
+        Catalogue complet des Partitions
+    </h1>
+@endsection
+
+@section('content')
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">
         Explorez toutes nos compositions
     </h2>
 
@@ -31,5 +34,4 @@
             </p>
         </div>
     @endif
-
-</x-layouts.app>
+@endsection
