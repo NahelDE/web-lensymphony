@@ -1,9 +1,6 @@
-@extends('components.layouts.app')
+<x-layouts.app title="À propos">
 
-@section('title', 'À propos')
-
-@section('content')
-    <h1 class="text-3xl font-extrabold text-gray-900 mb-4">
+    <h1 class="text-2xl font-bold mb-6">
         À propos de LenSymphony
     </h1>
 
@@ -52,4 +49,6 @@
             </x-slot>
         </x-card>
     </div>
-@endsection
+
+</x-layouts.app>
+

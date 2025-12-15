@@ -1,8 +1,8 @@
-@extends('components.layouts.app')
+<x-layouts.app title="Accueil">
 
-@section('title', 'Accueil')
-
-@section('content')
+    <h2 class="text-3xl font-bold mb-4 text-gray-800">
+        Bienvenue sur LenSymphony
+    </h2>
 
     <div class="relative bg-gray-800 rounded-xl overflow-hidden shadow-2xl mb-12">
         <div class="relative z-10 p-10 lg:p-16 text-center">
@@ -25,6 +25,29 @@
             </a>
         </div>
     </div>
+
+    <h3 class="text-2xl font-semibold mb-6 text-indigo-700 dark:text-indigo-400 border-b pb-2">
+        Nos Partitions à la Une
+    </h3>
+
+    @if(isset($partitions) && $partitions->count() > 0)
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            @foreach($partitions as $partition)
+                <x-card-partition :partition="$partition" />
+            @endforeach
+
+        </div>
+        <br>
+
+    @else
+        <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
+            <p class="mt-4 text-gray-500 dark:text-gray-400 text-lg">
+                Aucune partition n'est encore disponible.
+            </p>
+        </div>
+    @endif
 
     <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
         Commencez votre expérience musicale
@@ -65,4 +88,5 @@
             </x-slot>
         </x-card>
     </div>
-@endsection
+
+</x-layouts.app>
