@@ -1,8 +1,9 @@
-# Projet LenSymphony-Web
+# Projet WebLensymphony
 
+L'objectif de WebLensymphony est de permettre aux utilisateurs (musiciens, arrangeurs) de créer, stocker et partager des partitions numériques. 
+Le projet encourage principalement la collaboration en permettant de créer des arrangements de ces partitions et d'interagir via des likes et des commentaires (pas encore implémenté au sprint 1).
 
-
-## Dictionnaire de Données de LenSymphony-Web (MLD)
+## Dictionnaire de Données de WebLensymphony (MLD)
 
 Ce tableau décrit la structure de la base de données de l'application web collaborative LenSymphony-Web.
 
@@ -181,3 +182,15 @@ arrangement "1" <-- "*" piste : id_arrangement
 instrument "1" <-- "*" piste : id_instrument
 @enduml
 ```
+
+# Tableau de répartition des tâches :
+|                      Tâche                       |     Membre      | Issue |
+|:------------------------------------------------:|:---------------:|:-----:|
+|       Création et initialisation du projet       |       Léo       |  #1   |
+|             Dictionnaire de données              |     Maxence     |  #3   |
+|                    MLD & MCD                     |   Abderahmane   |  #3   |
+|   Création blade et projet fonctionnel de base   |       Léo       |  #4   |
+|    Remplissage des pages statiques et routes     | Nahel & Maxence |  #6   |
+|         Migrations & Seeders & Eloquent          |      Nahel      |  #8   |
+|   Configuration du projet (db;.env;.gitignore)   |     Maxence     |  #5   |
+| Tableau de répartition des tâches & présentation |       Léo       |  #7   |
