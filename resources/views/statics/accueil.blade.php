@@ -52,7 +52,6 @@ enlever section
                     (Catalogue complet : {{ $partitionsTotal }})
                 @endif
         </div>
-
     @else
         <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
             <p class="mt-4 text-gray-500 dark:text-gray-400 text-lg">
