@@ -35,3 +35,4 @@ Ce tableau décrit la structure de la base de données de l'application web coll
 | **arrangement** |  `id_partition`  |     Entier      |          Non null, Foreign key           |         Identifiant d’une partition dans un arrangement          |
 |    **piste**    | `id_instrument`  |     Entier      |          Non null, Foreign key           |         Identifiant de l'instrument dans un arrangement          |
 |    **piste**    | `id_arrangement` |     Entier      |          Non null, Foreign key           |                   Identifiant de l'arrangement                   |
+|    **piste**    |  `numéro_piste`  |     Entier      |                 Non null                 |                      Le numéro de la piste                       |
