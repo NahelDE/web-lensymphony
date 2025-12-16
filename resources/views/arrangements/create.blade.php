@@ -1,7 +1,7 @@
-<x-layouts.app title="Ajouter un arrangement">
+<x-layouts.app title="Créer un arrangement">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Ajouter un nouvel arrangement pour : {{ $partition->titre ?? $partition->nom }}
+            Nouvel arrangement pour "{{ $partition->titre ?? $partition->nom }}"
         </h2>
     </x-slot>
 
@@ -10,55 +10,42 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
 
-                    {{-- Erreurs --}}
-                    @if ($errors->any())
-                        <div class="mb-6 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative">
-                            <strong class="font-bold">Oups !</strong>
-                            <ul class="mt-2 list-disc list-inside text-sm">
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
                     <form action="{{ route('arrangements.store', $partition) }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
-                        {{-- Nom --}}
+                        <div class="mb-4">
+                            <label for="nom" class="block text-sm font-medium text-gray-700">Nom de l'arrangement</label>
+                            <input type="text" name="nom" id="nom" value="{{ old('nom') }}" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 @error('nom') border-red-500 @enderror">
+                            @error('nom')
+                            <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
+                            <textarea name="description" id="description" rows="3"
+                                      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('description') }}</textarea>
+                            @error('description')
+                            <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
                         <div class="mb-6">
-                            <label class="block text-gray-700 text-sm font-bold mb-2" for="nom">Nom de l'arrangement</label>
-                            <input type="text" name="nom" id="nom" required
-                                   class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                                   value="{{ old('nom') }}">
+                            <label for="fichier_audio" class="block text-sm font-medium text-gray-700">Fichier Audio (WAV - Max 20Mo)</label>
+                            <input type="file" name="fichier_audio" id="fichier_audio"
+                                   class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                            @error('fichier_audio')
+                            <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                            @enderror
                         </div>
 
-                        {{-- Description --}}
-                        <div class="mb-6">
-                            <label class="block text-gray-700 text-sm font-bold mb-2" for="description">Description (optionnel)</label>
-                            <textarea name="description" id="description" rows="4"
-                                      class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">{{ old('description') }}</textarea>
-                        </div>
-
-                        {{-- Fichier audio --}}
-                        <div class="mb-8">
-                            <label class="block text-gray-700 text-sm font-bold mb-2" for="fichier_audio">
-                                Fichier audio (.mp3, .wav, .ogg)
-                            </label>
-                            <input type="file" name="fichier_audio" id="fichier_audio" accept=".mp3,.wav,.ogg"
-                                   class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"/>
-                        </div>
-
-                        {{-- Boutons --}}
-                        <div class="flex items-center justify-end space-x-4">
-                            <a href="{{ route('partitions.show', $partition) }}" class="text-gray-600 hover:text-gray-900 font-medium">
-                                Annuler
-                            </a>
-                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded shadow transition">
-                                Ajouter l'arrangement
+                        <div class="flex justify-end space-x-3">
+                            <a href="{{ route('partitions.show', $partition) }}" class="px-4 py-2 text-gray-700 border rounded-md hover:bg-gray-100 transition">Annuler</a>
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-md transition">
+                                Créer l'arrangement
                             </button>
                         </div>
-
                     </form>
 
                 </div>

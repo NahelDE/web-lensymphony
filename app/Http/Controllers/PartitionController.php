@@ -193,4 +193,23 @@ class PartitionController extends Controller
         $fileName = Str::slug($partition->nom) . '.pdf';
         return Storage::disk('public')->download($partition->fichier_pdf, $fileName);
     }
+
+    public function home(Request $request)
+    {
+        // 1. Récupération d'un ensemble aléatoire de partitions (pour "À la Une")
+        // Pas de pagination pour la page d'accueil, juste un échantillon limité.
+        $partitions = Partition::with('createur')
+            ->inRandomOrder() // <-- SÉLECTION ALÉATOIRE
+            ->limit(6)       // Limiter le nombre d'éléments
+            ->get();         // Récupérer la collection
+
+        // 2. Récupération des catégories (cette partie est conservée si les filtres sont aussi sur la page d'accueil,
+        // mais si c'est juste pour la liste complète (/partitions), vous pouvez la supprimer ici)
+        $categories = Partition::whereNotNull('categorie')
+            ->distinct()
+            ->pluck('categorie');
+
+        // Assurez-vous que la vue 'statics.accueil' utilise les variables appropriées
+        return view('statics.accueil', compact('partitions', 'categories'));
+    }
 }
