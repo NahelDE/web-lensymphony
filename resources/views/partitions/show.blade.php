@@ -34,15 +34,20 @@
                                 </a>
                             @endcan
 
-                            @can('delete', $partition)
-                                <form action="{{ route('partitions.destroy', $partition) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette partition ?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                @if ($partition->arrangements->isEmpty())
+                                    @can('delete', $partition)
+                                        <button onclick="document.getElementById('delete-modal-{{ $partition->id }}').classList.remove('hidden')"
+                                                type="button"
+                                                class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                            Supprimer
+                                        </button>
+                                    @endcan
+                                @else
+                                    <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
+                                          class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
                                         Supprimer
-                                    </button>
-                                </form>
-                            @endcan
+                                    </span>
+                                @endif
                         </div>
                     </div>
 
