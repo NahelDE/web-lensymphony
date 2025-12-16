@@ -239,6 +239,10 @@ https://gitlab.univ-artois.fr/leo_leconte/weblensymphony/-/tags/sprint-4-complet
 |Tableau de répartition/readme   | Nahel & Léo |  #29  |
 
 
-
+## Note au sujet de l'utilisation des IA génératives :
+Nous l'avons majoritairement utilisée afin de gagner du temps lorsque les codes étaient redondants ou nous
+demandaient d'utiliser des principes que nous connaissions déjà, mais étaient fastidieux, de plus nous avons
+compris tout ce qu'elle nous a fourni. Nous avons aussi été aidé pour le style (CSS),
+et pour nous conseiller sur certaines fonctionnalités lors du développement.
 
 
