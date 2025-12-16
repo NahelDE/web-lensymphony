@@ -1,7 +1,6 @@
 <x-layouts.app title="Vue d'une partition">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-
             {{ $partition->titre ?? $partition->nom }}
         </h2>
     </x-slot>
@@ -11,13 +10,15 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
 
+                    {{-- Titre et informations --}}
                     <div class="flex justify-between items-start mb-6">
                         <div>
                             <h1 class="text-3xl font-bold text-gray-900 mb-2">
                                 {{ $partition->titre ?? $partition->nom }}
                             </h1>
                             <p class="text-sm text-gray-500">
-                                Ajouté par <span class="font-semibold text-indigo-600">{{ $partition->createur->name ?? 'Inconnu' }}</span>
+                                Ajouté par
+                                <span class="font-semibold text-indigo-600">{{ $partition->createur->name ?? 'Inconnu' }}</span>
                                 le {{ \Carbon\Carbon::parse($partition->date_creation)->format('d/m/Y') }}
                             </p>
                             @if($partition->categorie)
@@ -27,67 +28,75 @@
                             @endif
                         </div>
 
+                        {{-- Actions Modifier / Supprimer --}}
                         <div class="flex space-x-2">
                             @can('update', $partition)
-                                <a href="{{ route('partitions.edit', $partition) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded transition">
+                                <a href="{{ route('partitions.edit', $partition) }}"
+                                   class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded transition">
                                     Modifier
                                 </a>
                             @endcan
 
-                                @if ($partition->arrangements->isEmpty())
-                                    @can('delete', $partition)
-                                        <button onclick="document.getElementById('delete-modal-{{ $partition->id }}').classList.remove('hidden')"
-                                                type="button"
-                                                class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
-                                            Supprimer
-                                        </button>
-                                    @endcan
-                                @else
-                                    <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
-                                          class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
+                            @if ($partition->arrangements->isEmpty())
+                                @can('delete', $partition)
+                                    <button onclick="document.getElementById('delete-modal-{{ $partition->id }}').classList.remove('hidden')"
+                                            type="button"
+                                            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
                                         Supprimer
-                                    </span>
-                                @endif
+                                    </button>
+                                @endcan
+                            @else
+                                <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
+                                      class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
+                                    Supprimer
+                                </span>
+                            @endif
                         </div>
                     </div>
 
+                    {{-- Description --}}
                     <div class="prose max-w-none text-gray-700 mb-8">
                         <h3 class="text-xl font-semibold mb-2">Description</h3>
-                        <p>
-                            {{ $partition->description ?? 'Aucune description fournie pour cette œuvre.' }}
-                        </p>
+                        <p>{{ $partition->description ?? 'Aucune description fournie pour cette œuvre.' }}</p>
                     </div>
 
-                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 flex justify-between items-center">
-                        <div class="flex items-center">
-                            <svg class="w-8 h-8 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
-                            </svg>
-                            <div>
-                                <p class="font-semibold text-gray-800">Fichier MusicXML</p>
-                                <p class="text-xs text-gray-500">{{ $partition->fichier_musicxml ?? 'fichier_manquant.xml' }}</p>
-                            </div>
-                        </div>
+                    {{-- Section fichiers MusicXML et PDF --}}
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 flex flex-wrap justify-start items-center space-x-4 mb-6">
+
+                        {{-- Bouton MusicXML --}}
                         @if($partition->fichier_musicxml)
-                            <a href="{{ route('partitions.download', $partition) }}"
-                               class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition flex items-center">
+                            <a href="{{ route('partitions.download.musicxml', $partition) }}"
+                               class="flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                                 </svg>
-                                Télécharger
+                                Télécharger MusicXML
                             </a>
-                        @else
+                        @endif
+
+                        {{-- Bouton PDF --}}
+                        @if($partition->fichier_pdf)
+                            <a href="{{ route('partitions.download.pdf', $partition) }}"
+                               class="flex items-center bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                Télécharger PDF
+                            </a>
+                        @endif
+
+                        @if(!$partition->fichier_musicxml && !$partition->fichier_pdf)
                             <span class="text-gray-400 italic text-sm">Aucun fichier disponible</span>
                         @endif
                     </div>
-
 
                     {{-- Liste des arrangements --}}
                     <div class="mt-8">
                         <div class="flex justify-between items-center mb-4">
                             <h3 class="text-xl font-semibold">Arrangements associés</h3>
 
-                            {{-- Bouton Ajouter un arrangement (si autorisé) --}}
                             @can('create', [App\Models\Arrangement::class, $partition])
                                 <a href="{{ route('arrangements.create', $partition) }}"
                                    class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition">
@@ -107,9 +116,10 @@
                         @endif
                     </div>
 
-
+                    {{-- Bouton retour --}}
                     <div class="mt-8 pt-6 border-t border-gray-200">
-                        <a href="{{ route('partitions.index') }}" class="text-gray-600 hover:text-gray-900 font-medium flex items-center">
+                        <a href="{{ route('partitions.index') }}"
+                           class="text-gray-600 hover:text-gray-900 font-medium flex items-center">
                             ← Retour à la liste des partitions
                         </a>
                     </div>
