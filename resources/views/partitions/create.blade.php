@@ -10,7 +10,6 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
 
-                    {{-- Affichage des erreurs globales --}}
                     @if ($errors->any())
                         <div class="mb-6 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative">
                             <strong class="font-bold">Oups !</strong>
@@ -23,14 +22,9 @@
                         </div>
                     @endif
 
-                    {{--
-                        IMPORTANT : enctype="multipart/form-data" est OBLIGATOIRE
-                        pour pouvoir envoyer des fichiers (MusicXML, PDF, etc.)
-                    --}}
                     <form action="{{ route('partitions.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
-                        {{-- Titre --}}
                         <div class="mb-6">
                             <label class="block text-gray-700 text-sm font-bold mb-2" for="titre">
                                 Titre de l'œuvre
@@ -44,7 +38,6 @@
                             @enderror
                         </div>
 
-                        {{-- Catégorie (Optionnel) --}}
                         <div class="mb-6">
                             <label class="block text-gray-700 text-sm font-bold mb-2" for="categorie">
                                 Catégorie / Genre
@@ -55,7 +48,6 @@
                                    placeholder="Ex: Classique, Jazz, Rock...">
                         </div>
 
-                        {{-- Description --}}
                         <div class="mb-6">
                             <label class="block text-gray-700 text-sm font-bold mb-2" for="description">
                                 Description (Optionnel)
@@ -65,7 +57,6 @@
                                       placeholder="Ajoutez des détails sur l'arrangement, le compositeur, etc.">{{ old('description') }}</textarea>
                         </div>
 
-                        {{-- Fichier MusicXML --}}
                         <div class="mb-8">
                             <label class="block text-gray-700 text-sm font-bold mb-2" for="fichier_musicxml">
                                 Fichier MusicXML (.xml, .musicxml)
@@ -79,7 +70,7 @@
                                         <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Cliquez pour upload</span></p>
                                         <p class="text-xs text-gray-500">XML, MUSICXML (MAX. 10MB)</p>
                                     </div>
-                                    {{-- L'input réel est ici --}}
+
                                     <input id="dropzone-file" type="file" name="fichier_musicxml" class="hidden" accept=".xml,.musicxml" />
                                 </label>
                             </div>
@@ -88,7 +79,6 @@
                             @enderror
                         </div>
 
-                        {{-- Boutons d'action --}}
                         <div class="flex items-center justify-end space-x-4">
                             <a href="{{ route('partitions.index') }}" class="text-gray-600 hover:text-gray-900 font-medium">
                                 Annuler
@@ -97,7 +87,6 @@
                                 Enregistrer la partition
                             </button>
                         </div>
-
                     </form>
                 </div>
             </div>

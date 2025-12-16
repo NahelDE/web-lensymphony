@@ -5,7 +5,6 @@
 
     <div class="p-5 flex flex-col h-full">
 
-        {{-- 1. NOM + CATÉGORIE --}}
         <div class="flex justify-between items-start mb-2">
             <h3 class="text-xl font-extrabold text-indigo-700 dark:text-indigo-400 leading-tight flex-grow pr-2">
                 {{ $partition->nom }}
@@ -17,17 +16,14 @@
             </span>
         </div>
 
-        {{-- 2. DESCRIPTION --}}
         @if ($partition->description)
             <div class="mb-4 text-gray-600 dark:text-gray-400 text-sm italic line-clamp-2">
                 {{ Str::limit($partition->description, 80) }}
             </div>
         @endif
 
-        {{-- 3. INFOS --}}
         <div class="text-sm text-gray-600 dark:text-gray-300 mb-6 space-y-2 flex-grow">
 
-            {{-- Compositeur --}}
             <div class="flex items-center">
                 <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor"
                      viewBox="0 0 24 24">
@@ -38,7 +34,6 @@
                 {{ $partition->createur->name ?? $partition->createur->nom ?? 'Inconnu' }}
             </div>
 
-            {{-- Date --}}
             <div class="flex items-center">
                 <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor"
                      viewBox="0 0 24 24">
@@ -50,7 +45,6 @@
             </div>
         </div>
 
-        {{-- 4. ACTIONS --}}
         <div class="flex justify-between items-center border-t pt-4 mt-auto">
 
             <a href="{{ route('partitions.show', $partition) }}"
@@ -59,20 +53,25 @@
             </a>
 
             <div class="flex space-x-3">
-
-                @can('delete', $partition)
-                    <form action="{{ route('partitions.destroy', $partition) }}"
-                          method="POST"
-                          onsubmit="return confirm('Voulez-vous vraiment supprimer cette partition ?');">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit"
-                                class="text-red-600 hover:text-red-800 text-sm font-medium">
-                            Supprimer
-                        </button>
-                    </form>
-                @endcan
-
+                    @if ($partition->arrangements->isEmpty())
+                        @can('delete', $partition)
+                            <form action="{{ route('partitions.destroy', $partition) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Voulez-vous vraiment supprimer cette partition ?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                    Supprimer
+                                </button>
+                            </form>
+                        @endcan
+                    @else
+                        {{-- Afficher un bouton désactivé ou un texte pour indiquer pourquoi la suppression est impossible --}}
+                        <span class="text-gray-400 text-sm font-medium cursor-not-allowed" title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s).">
+                        Supprimer
+                    </span>
+                    @endif
             </div>
         </div>
 

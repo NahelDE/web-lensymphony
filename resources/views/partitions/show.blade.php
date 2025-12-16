@@ -1,7 +1,7 @@
 <x-layouts.app title="Vue d'une partition">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{-- On gère les deux noms de colonnes possibles pour éviter les erreurs --}}
+
             {{ $partition->titre ?? $partition->nom }}
         </h2>
     </x-slot>
@@ -27,7 +27,6 @@
                             @endif
                         </div>
 
-                        {{-- Boutons d'action (Modifier / Supprimer) --}}
                         <div class="flex space-x-2">
                             @can('update', $partition)
                                 <a href="{{ route('partitions.edit', $partition) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded transition">
@@ -35,15 +34,20 @@
                                 </a>
                             @endcan
 
-                            @can('delete', $partition)
-                                <form action="{{ route('partitions.destroy', $partition) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette partition ?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                @if ($partition->arrangements->isEmpty())
+                                    @can('delete', $partition)
+                                        <button onclick="document.getElementById('delete-modal-{{ $partition->id }}').classList.remove('hidden')"
+                                                type="button"
+                                                class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                            Supprimer
+                                        </button>
+                                    @endcan
+                                @else
+                                    <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
+                                          class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
                                         Supprimer
-                                    </button>
-                                </form>
-                            @endcan
+                                    </span>
+                                @endif
                         </div>
                     </div>
 
@@ -54,7 +58,6 @@
                         </p>
                     </div>
 
-                    {{-- Zone de téléchargement (Simulation) --}}
                     <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 flex justify-between items-center">
                         <div class="flex items-center">
                             <svg class="w-8 h-8 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

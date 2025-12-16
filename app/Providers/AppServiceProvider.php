@@ -23,7 +23,6 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Définition de la porte "access-admin"
         Gate::define('access-admin', function (User $user) {
             return $user->role === 'admin';
         });

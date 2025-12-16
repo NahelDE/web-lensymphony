@@ -19,13 +19,12 @@
                             </span>
                         </div>
 
-                        {{-- Avatar (Conditionnel : Image ou Lettrine) - CORRIGÉ --}}
                         <div class="h-20 w-20 rounded-full overflow-hidden flex items-center justify-center border-4 border-white dark:border-gray-800 shadow-lg">
                             @if ($user->avatar)
-                                {{-- CORRECTION DE L'URL : Utilisation de asset() pour garantir l'accès public --}}
+
                                 <img src="{{ asset('storage/' . $user->avatar) }}" alt="Photo de profil de {{ $user->name }}" class="object-cover h-full w-full">
                             @else
-                                {{-- Sinon, afficher la lettrine --}}
+
                                 <div class="h-full w-full bg-indigo-500 flex items-center justify-center text-white text-3xl font-bold uppercase">
                                     {{ substr($user->name, 0, 1) }}
                                 </div>
@@ -42,7 +41,6 @@
                                 </dd>
                             </div>
 
-                            {{-- Afficher uniquement si l'utilisateur a créé des partitions --}}
                             <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
                                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Contributions</dt>
                                 <dd class="mt-1 text-sm text-gray-900 dark:text-gray-100 sm:col-span-2 sm:mt-0">
@@ -52,7 +50,6 @@
                         </dl>
                     </div>
 
-                    {{-- Actions --}}
                     <div class="mt-8 flex justify-end gap-4">
                         <a href="{{ route('partitions.index') }}" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">
                             Retour
@@ -61,7 +58,6 @@
                             Modifier mes informations
                         </a>
                     </div>
-
                 </div>
             </div>
         </div>
