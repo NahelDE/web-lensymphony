@@ -10,7 +10,6 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
 
-                    {{-- Titre et informations --}}
                     <div class="flex justify-between items-start mb-6">
                         <div>
                             <h1 class="text-3xl font-bold text-gray-900 mb-2">
@@ -28,7 +27,6 @@
                             @endif
                         </div>
 
-                        {{-- Actions Modifier / Supprimer --}}
                         <div class="flex space-x-2">
                             @can('update', $partition)
                                 <a href="{{ route('partitions.edit', $partition) }}"
@@ -37,24 +35,25 @@
                                 </a>
                             @endcan
 
-                            @if ($partition->arrangements->isEmpty())
-                                @can('delete', $partition)
-                                    <button onclick="document.getElementById('delete-modal-{{ $partition->id }}').classList.remove('hidden')"
-                                            type="button"
-                                            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
-                                        Supprimer
-                                    </button>
-                                @endcan
-                            @else
-                                <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
-                                      class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
-                                    Supprimer
-                                </span>
-                            @endif
+                                @if ($partition->arrangements->isEmpty())
+                                    @can('delete', $partition)
+                                        <button onclick="document.getElementById('delete-modal-{{ $partition->id }}').classList.remove('hidden')"
+                                                type="button"
+                                                class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                            Supprimer
+                                        </button>
+                                    @endcan
+                                @else
+                                    @can('delete', $partition)
+                                        <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
+                                              class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
+                                            Supprimer
+                                        </span>
+                                    @endcan
+                                @endif
                         </div>
                     </div>
 
-                    {{-- Description --}}
                     <div class="prose max-w-none text-gray-700 mb-8">
                         <h3 class="text-xl font-semibold mb-2">Description</h3>
                         <p>{{ $partition->description ?? 'Aucune description fournie pour cette œuvre.' }}</p>
@@ -92,6 +91,7 @@
                         @endif
                     </div>
 
+
                     {{-- Liste des arrangements --}}
                     <div class="mt-8">
                         <div class="flex justify-between items-center mb-4">
@@ -116,7 +116,7 @@
                         @endif
                     </div>
 
-                    {{-- Bouton retour --}}
+
                     <div class="mt-8 pt-6 border-t border-gray-200">
                         <a href="{{ route('partitions.index') }}"
                            class="text-gray-600 hover:text-gray-900 font-medium flex items-center">
