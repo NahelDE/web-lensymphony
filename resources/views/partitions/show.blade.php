@@ -43,26 +43,25 @@
                                 </a>
                             @endcan
 
-                            @if(!$hasArrangements && $canDelete)
-                                {{-- Bouton qui Ouvre la Modale --}}
-                                <button onclick="document.getElementById('{{ $modalId }}').classList.remove('hidden')"
-                                        type="button"
-                                        class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
-                                    Supprimer
-                                </button>
+                            @if($canDelete)
+                                @if($hasArrangements)
+                                    {{-- Bouton Désactivé (maintenu en <button> pour accessibilité) --}}
+                                    <button disabled aria-disabled="true"
+                                            title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
+                                            class="bg-red-300 text-gray-700 font-bold py-2 px-4 rounded cursor-not-allowed transition pointer-events-none">
+                                        Supprimer
+                                    </button>
+                                @else
+                                    {{-- Bouton qui Ouvre la Modale --}}
+                                    <button onclick="document.getElementById('{{ $modalId }}').classList.remove('hidden')"
+                                            type="button"
+                                            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                        Supprimer
+                                    </button>
 
-                            @elseif($hasArrangements && $canDelete)
-                                {{-- Bouton Désactivé (maintenu en <button> pour accessibilité) --}}
-                                <button disabled aria-disabled="true"
-                                        title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
-                                        class="bg-red-300 text-gray-700 font-bold py-2 px-4 rounded cursor-not-allowed transition pointer-events-none">
-                                    Supprimer
-                                </button>
-                            @endif
-
-                            {{-- Ne rendre la modale que si l'utilisateur peut supprimer ET si la partition n'a pas d'arrangements --}}
-                            @if(!$hasArrangements && $canDelete)
-                                <x-modales.delete-modale :partition="$partition" id="{{ $modalId }}" />
+                                    {{-- Modale de suppression (seulement si supprimable) --}}
+                                    <x-modales.delete-modale :partition="$partition" id="{{ $modalId }}" />
+                                @endif
                             @endif
                         </div>
                     </div>
