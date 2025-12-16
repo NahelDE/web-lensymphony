@@ -60,13 +60,6 @@
 
             <div class="flex space-x-3">
 
-                @can('update', $partition)
-                    <a href="{{ route('partitions.edit', $partition) }}"
-                       class="text-yellow-600 hover:text-yellow-800 text-sm font-medium">
-                        Modifier
-                    </a>
-                @endcan
-
                 @can('delete', $partition)
                     <form action="{{ route('partitions.destroy', $partition) }}"
                           method="POST"

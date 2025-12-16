@@ -98,16 +98,33 @@ class ArrangementController extends Controller
      */
     public function destroy(Arrangement $arrangement)
     {
+        // Vérification des permissions : admin ou propriétaire
         Gate::authorize('delete', $arrangement);
 
+        // 1️⃣ Supprimer le fichier audio si présent
         if ($arrangement->fichier_audio && Storage::disk('public')->exists($arrangement->fichier_audio)) {
             Storage::disk('public')->delete($arrangement->fichier_audio);
         }
 
-        $partition = $arrangement->partition;
+        // 2️⃣ Supprimer les relations pivot pour éviter les contraintes
+        if ($arrangement->instruments()->exists()) {
+            $arrangement->instruments()->detach();
+        }
+
+        if ($arrangement->likes()->exists()) {
+            $arrangement->likes()->detach();
+        }
+
+        // 3️⃣ Supprimer les commentaires liés
+        if ($arrangement->commentaires()->exists()) {
+            $arrangement->commentaires()->delete();
+        }
+
+        // 4️⃣ Supprimer l'arrangement
+        $partition = $arrangement->partition; // On garde la partition pour la redirection
         $arrangement->delete();
 
         return redirect()->route('partitions.show', $partition)
-            ->with('success', 'Arrangement supprimé.');
+            ->with('success', 'Arrangement supprimé avec succès.');
     }
 }
