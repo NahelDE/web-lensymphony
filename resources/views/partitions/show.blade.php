@@ -1,7 +1,7 @@
 <x-layouts.app title="Vue d'une partition">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{-- On gère les deux noms de colonnes possibles pour éviter les erreurs --}}
+
             {{ $partition->titre ?? $partition->nom }}
         </h2>
     </x-slot>
@@ -27,7 +27,6 @@
                             @endif
                         </div>
 
-                        {{-- Boutons d'action (Modifier / Supprimer) --}}
                         <div class="flex space-x-2">
                             @can('update', $partition)
                                 <a href="{{ route('partitions.edit', $partition) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded transition">
@@ -54,7 +53,6 @@
                         </p>
                     </div>
 
-                    {{-- Zone de téléchargement (Simulation) --}}
                     <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 flex justify-between items-center">
                         <div class="flex items-center">
                             <svg class="w-8 h-8 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

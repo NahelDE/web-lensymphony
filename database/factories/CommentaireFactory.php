@@ -10,7 +10,6 @@ class CommentaireFactory extends Factory
 {
     public function definition(): array
     {
-        // S'assurer qu'il y a des arrangements et des utilisateurs
         $arrangementId = Arrangement::inRandomOrder()->first()->id;
         $userId = User::inRandomOrder()->first()->id;
 
