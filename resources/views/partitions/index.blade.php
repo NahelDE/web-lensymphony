@@ -1,97 +1,57 @@
-<x-layouts.app>
-    {{-- On utilise x-slot pour le header si votre layout le supporte, sinon cela sera ignoré --}}
+<x-layouts.app title="Catalogue Complet des Partitions">
+
+    {{-- Header --}}
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Partitions Musicales') }}
-        </h2>
+        <h1 class="font-semibold text-3xl text-gray-800 dark:text-gray-200 leading-tight">
+            Catalogue complet des Partitions
+        </h1>
     </x-slot>
 
-    {{-- PAS de @section('content') ici, on écrit directement dans le composant --}}
+    {{-- Titre + bouton Ajouter --}}
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800">
+                Explorez toutes nos compositions
+            </h2>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-
-            {{-- En-tête : Titre + Bouton Créer --}}
-            <div class="flex justify-between items-center mb-6 px-4 sm:px-0">
-                <h1 class="text-3xl font-bold text-gray-800">Liste des Partitions</h1>
-
-                {{-- 🔒 SÉCURITÉ : Le bouton n'apparaît que pour les Arrangeurs et Admins --}}
-                @can('create', App\Models\Partition::class)
-                    <a href="{{ route('partitions.create') }}"
-                       class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded shadow transition">
-                        + Ajouter une partition
-                    </a>
-                @endcan
-            </div>
-
-            {{-- Message de succès --}}
-            @if(session('success'))
-                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            {{-- Liste des partitions --}}
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 bg-white border-b border-gray-200">
-
-                    @if($partitions->isEmpty())
-                        <div class="text-center py-10">
-                            <p class="text-gray-500 text-lg">Aucune partition disponible pour le moment.</p>
-                        </div>
-                    @else
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            @foreach($partitions as $partition)
-                                <div class="border border-gray-200 rounded-lg p-5 hover:shadow-lg transition duration-300 bg-gray-50">
-
-                                    {{-- Titre --}}
-                                    <h3 class="text-xl font-bold mb-2 text-gray-800">{{ $partition->titre }}</h3>
-
-                                    {{-- Auteur --}}
-                                    <p class="text-sm text-gray-600 mb-4">
-                                        Proposé par : <span class="font-semibold text-indigo-600">
-                                            {{ $partition->createur->name ?? 'Utilisateur inconnu' }}
-                                        </span>
-                                    </p>
-
-                                    {{-- Date --}}
-                                    <p class="text-xs text-gray-400 mb-4">
-                                        Ajouté le {{ \Carbon\Carbon::parse($partition->date_creation)->format('d/m/Y') }}
-                                    </p>
-
-                                    {{-- Actions --}}
-                                    <div class="flex justify-between items-center mt-4 border-t pt-4">
-                                        <a href="{{ route('partitions.show', $partition) }}"
-                                           class="text-blue-600 hover:text-blue-800 text-sm font-semibold">
-                                            Voir détails
-                                        </a>
-
-                                        <div class="flex space-x-3">
-                                            @can('update', $partition)
-                                                <a href="{{ route('partitions.edit', $partition) }}"
-                                                   class="text-yellow-600 hover:text-yellow-800 text-sm font-medium">
-                                                    Modifier
-                                                </a>
-                                            @endcan
-
-                                            @can('delete', $partition)
-                                                <form action="{{ route('partitions.destroy', $partition) }}" method="POST" onsubmit="return confirm('Voulez-vous vraiment supprimer ?');">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="text-red-600 hover:text-red-800 text-sm font-medium">
-                                                        Supprimer
-                                                    </button>
-                                                </form>
-                                            @endcan
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    @endif
-
-                </div>
-            </div>
+            <p class="mt-2 text-gray-700">
+                Retrouvez la liste des {{ $partitions->count() }} partitions que nous proposons sur LenSymphony.
+            </p>
         </div>
+
+        {{-- 🔒 Bouton Ajouter --}}
+        @can('create', App\Models\Partition::class)
+            <a href="{{ route('partitions.create') }}"
+               class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded shadow transition">
+                + Ajouter une partition
+            </a>
+        @endcan
     </div>
+
+    {{-- Message de succès --}}
+    @if(session('success'))
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    {{-- Catalogue --}}
+    @if($partitions->count() > 0)
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            @foreach($partitions as $partition)
+                <x-card-partition :partition="$partition" />
+            @endforeach
+
+        </div>
+
+    @else
+        <div class="text-center py-12 bg-gray-50 rounded-lg">
+            <p class="text-gray-500 text-lg">
+                Aucune partition trouvée dans le catalogue.
+            </p>
+        </div>
+    @endif
+
 </x-layouts.app>
