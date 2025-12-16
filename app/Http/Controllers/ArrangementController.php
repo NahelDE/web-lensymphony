@@ -84,8 +84,10 @@ class ArrangementController extends Controller
 
     public function destroy(Arrangement $arrangement)
     {
+        // Vérification des permissions : admin ou propriétaire
         Gate::authorize('delete', $arrangement);
 
+        // 1️⃣ Supprimer le fichier audio si présent
         if ($arrangement->fichier_audio && Storage::disk('public')->exists($arrangement->fichier_audio)) {
             Storage::disk('public')->delete($arrangement->fichier_audio);
         }
@@ -128,12 +130,16 @@ class ArrangementController extends Controller
             ? $arrangement->likes()->where('id_user', Auth::id())->wherePivot('est_like', false)->exists()
             : false;
 
+        // Récupérer la liste des instruments disponibles
+        $instrumentsList = \App\Models\Instrument::orderBy('nom')->get();
+
         return view('arrangements.show', compact(
             'arrangement',
             'likesCount',
             'dislikesCount',
             'userLiked',
-            'userDisliked'
+            'userDisliked',
+            'instrumentsList'
         ));
     }
 
@@ -167,5 +173,67 @@ class ArrangementController extends Controller
         $userId = Auth::id();
         $arrangement->likes()->syncWithoutDetaching([$userId => ['est_like' => false]]);
         return back();
+    }
+
+    /**
+     * Génère un fichier audio (wav) pour un arrangement en utilisant LenSymphony.jar
+     */
+    public function generate(Request $request, Arrangement $arrangement)
+    {
+        Gate::authorize('update', $arrangement);
+
+        // Récupérer la partition et son MusicXML
+        $partition = $arrangement->partition()->first();
+        if (!$partition || !$partition->fichier_musicxml) {
+            return back()->with('error', 'Partition ou fichier MusicXML introuvable.');
+        }
+
+        // validation instruments (optionnel) : on accepte un tableau de noms
+        $validated = $request->validate([
+            'instruments' => 'nullable|array',
+            'instruments.*' => 'string|max:100',
+        ]);
+
+        $instruments = $validated['instruments'] ?? [];
+
+        // Chemin absolu du MusicXML (dossier storage/public)
+        $musicXmlPath = storage_path('app/public/' . $partition->fichier_musicxml);
+
+        $service = new \App\Services\LenSymphonyService();
+
+        // Générer un nom unique pour le wav
+        $filename = 'arrangement-' . $arrangement->id . '-' . time() . '.wav';
+
+        try {
+            $relativePath = $service->generateFromMusicXML($musicXmlPath, $filename, $instruments, 120);
+
+            // Si l'ancien fichier existe, le supprimer
+            if ($arrangement->fichier_audio && \Illuminate\Support\Facades\Storage::disk('public')->exists($arrangement->fichier_audio)) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($arrangement->fichier_audio);
+            }
+
+            $arrangement->fichier_audio = $relativePath;
+            $arrangement->save();
+
+            // Si demande AJAX, renvoyer JSON pour gestion côté client
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Fichier audio généré avec succès.',
+                    'file' => $relativePath,
+                ]);
+            }
+
+            return back()->with('success', 'Fichier audio généré avec succès.');
+        } catch (\Exception $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Erreur lors de la génération : ' . $e->getMessage(),
+                ], 500);
+            }
+
+            return back()->with('error', 'Erreur lors de la génération : ' . $e->getMessage());
+        }
     }
 }
