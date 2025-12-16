@@ -26,10 +26,12 @@ class Arrangement extends Model
     {
         return $this->belongsTo(Partition::class, 'id_partition');
     }
+
     public function arrangeur(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_arrangeur');
     }
+
     public function commentaires(): HasMany
     {
         return $this->hasMany(Commentaire::class, 'id_arrangement');
