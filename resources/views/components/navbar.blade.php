@@ -5,7 +5,7 @@
 
             {{-- Liens principaux de LenSymphony --}}
             <a href="{{ route('accueil') }}" class="text-blue-200 hover:text-yellow-400 transition-colors">Accueil</a>
-            <a href="{{ route('partitions') }}" class="text-blue-200 hover:text-yellow-400 transition-colors">Partitions</a>
+            <a href="{{ route('partitions.index') }}" class="text-blue-200 hover:text-yellow-400 transition-colors">Partitions</a>
             <a href="{{ route('apropos') }}" class="text-blue-200 hover:text-yellow-400 transition-colors">À propos</a>
             <a href="{{ route('contact') }}" class="text-blue-200 hover:text-yellow-400 transition-colors">Contact</a>
 

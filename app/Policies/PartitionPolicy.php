@@ -4,63 +4,63 @@ namespace App\Policies;
 
 use App\Models\Partition;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class PartitionPolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Le "Super-Pouvoir" de l'Admin.
+     * Cette méthode s'exécute avant toutes les autres.
+     * Si c'est un admin, il a le droit (true) sans qu'on vérifie le reste.
+     */
+    public function before(User $user, string $ability): bool|null
+    {
+        if ($user->role === 'admin') {
+            return true;
+        }
+        return null; // Si pas admin, on continue les vérifications normales
+    }
+
+    /**
+     * Qui peut voir la liste ? (Tout le monde, même les visiteurs si on veut)
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
-     * Determine whether the user can view the model.
+     * Qui peut voir une partition précise ? (Tout le monde connecté)
      */
     public function view(User $user, Partition $partition): bool
     {
-        return false;
+        return true;
     }
 
     /**
-     * Determine whether the user can create models.
+     * Qui peut CRÉER une partition ?
+     * -> Uniquement les arrangeurs (l'admin est déjà géré par before)
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->role === 'arrangeur';
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Qui peut MODIFIER une partition ?
+     * -> Le propriétaire de la partition
      */
     public function update(User $user, Partition $partition): bool
     {
-        return false;
+        // On vérifie si l'ID de l'utilisateur correspond à l'ID du créateur de la partition
+        return $user->id === $partition->id_createur;
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Qui peut SUPPRIMER une partition ?
+     * -> Le propriétaire
      */
     public function delete(User $user, Partition $partition): bool
     {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Partition $partition): bool
-    {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Partition $partition): bool
-    {
-        return false;
+        return $user->id === $partition->id_createur;
     }
 }

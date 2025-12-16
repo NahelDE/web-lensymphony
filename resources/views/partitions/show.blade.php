@@ -1,0 +1,83 @@
+<x-layouts.app>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{-- On gère les deux noms de colonnes possibles pour éviter les erreurs --}}
+            {{ $partition->titre ?? $partition->nom }}
+        </h2>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 bg-white border-b border-gray-200">
+
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                                {{ $partition->titre ?? $partition->nom }}
+                            </h1>
+                            <p class="text-sm text-gray-500">
+                                Ajouté par <span class="font-semibold text-indigo-600">{{ $partition->createur->name ?? 'Inconnu' }}</span>
+                                le {{ \Carbon\Carbon::parse($partition->date_creation)->format('d/m/Y') }}
+                            </p>
+                            @if($partition->categorie)
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mt-2">
+                                    {{ $partition->categorie }}
+                                </span>
+                            @endif
+                        </div>
+
+                        {{-- Boutons d'action (Modifier / Supprimer) --}}
+                        <div class="flex space-x-2">
+                            @can('update', $partition)
+                                <a href="{{ route('partitions.edit', $partition) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded transition">
+                                    Modifier
+                                </a>
+                            @endcan
+
+                            @can('delete', $partition)
+                                <form action="{{ route('partitions.destroy', $partition) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette partition ?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            @endcan
+                        </div>
+                    </div>
+
+                    <div class="prose max-w-none text-gray-700 mb-8">
+                        <h3 class="text-xl font-semibold mb-2">Description</h3>
+                        <p>
+                            {{ $partition->description ?? 'Aucune description fournie pour cette œuvre.' }}
+                        </p>
+                    </div>
+
+                    {{-- Zone de téléchargement (Simulation) --}}
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 flex justify-between items-center">
+                        <div class="flex items-center">
+                            <svg class="w-8 h-8 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                            </svg>
+                            <div>
+                                <p class="font-semibold text-gray-800">Fichier MusicXML</p>
+                                <p class="text-xs text-gray-500">{{ $partition->fichier_musicxml ?? 'fichier_manquant.xml' }}</p>
+                            </div>
+                        </div>
+                        <button class="text-indigo-600 hover:text-indigo-800 font-semibold text-sm">
+                            Télécharger (Bientôt)
+                        </button>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <a href="{{ route('partitions.index') }}" class="text-gray-600 hover:text-gray-900 font-medium flex items-center">
+                            ← Retour à la liste des partitions
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</x-layouts.app>
