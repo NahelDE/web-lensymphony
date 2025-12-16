@@ -22,8 +22,31 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/partitions/{partition}', [PartitionController::class, 'destroy'])->name('partitions.destroy');
 
-    Route::get('/partitions/{partition}/arrangements/create', [ArrangementController::class, 'create'])->name('arrangements.create');
-    Route::post('/partitions/{partition}/arrangements', [ArrangementController::class, 'store'])->name('arrangements.store');
+    /* =======================
+     * TÉLÉCHARGEMENTS (✔ FIX)
+     * ======================= */
+    Route::get(
+        '/partitions/{partition}/download/musicxml',
+        [PartitionController::class, 'downloadMusicXML']
+    )->name('partitions.download.musicxml');
+
+    Route::get(
+        '/partitions/{partition}/download/pdf',
+        [PartitionController::class, 'downloadPDF']
+    )->name('partitions.download.pdf');
+
+    /* =======================
+     * ARRANGEMENTS
+     * ======================= */
+    Route::get(
+        '/partitions/{partition}/arrangements/create',
+        [ArrangementController::class, 'create']
+    )->name('arrangements.create');
+
+    Route::post(
+        '/partitions/{partition}/arrangements',
+        [ArrangementController::class, 'store']
+    )->name('arrangements.store');
 
     Route::get('/arrangements/{arrangement}/edit', [ArrangementController::class, 'edit'])->name('arrangements.edit');
     Route::put('/arrangements/{arrangement}', [ArrangementController::class, 'update'])->name('arrangements.update');

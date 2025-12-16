@@ -213,7 +213,10 @@ instrument "1" -- "*" piste : id_instrument
 | Creation/Modif/Enlever un arrangement |    Nahel    |  #23  |
 |          Critère de filtrage          |     Léo     |  #19  |
 |            Crud partition             | Abderahmane |  #18  |
-|            Bugfix général             |   Nahel     |  #22  |
+|            Bugfix général             |    Nahel    |  #22  |
 |        Tableau de répartition         |    Nahel    |  #23  |
+|         Validation par email          |     Léo     |  #16  |
+|    Champs pdf et xml téléversable     |    Nahel    |  #24  |
+
 
 
