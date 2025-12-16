@@ -35,16 +35,13 @@ class PartitionController extends Controller
      */
     public function show(Partition $partition)
     {
-        // Pas de restriction spéciale ici (tout le monde peut voir),
-        // sauf si vous voulez restreindre aux connectés :
-        // Gate::authorize('view', $partition);
 
         return view('partitions.show', compact('partition'));
     }
 
     /**
      * Affiche le formulaire de création.
-     * 🔒 SÉCURITÉ : Arrangeur ou Admin seulement.
+     *  Arrangeur ou Admin seulement.
      */
     public function create()
     {
@@ -55,7 +52,7 @@ class PartitionController extends Controller
 
     /**
      * Enregistre la nouvelle partition en base.
-     * 🔒 SÉCURITÉ : Arrangeur ou Admin seulement.
+     *  Arrangeur ou Admin seulement.
      */
     public function store(Request $request)
     {
@@ -112,7 +109,7 @@ class PartitionController extends Controller
 
     /**
      * Supprime la partition.
-     * 🔒 SÉCURITÉ : Propriétaire ou Admin seulement.
+     *  Propriétaire ou Admin seulement.
      */
     public function destroy(Partition $partition)
     {

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('arrangement', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('id_partition')->constrained('partition');
+            $table->foreignId('partition_id')->constrained('partition')->onDelete('cascade');
 
             $table->foreignId('id_arrangeur')->constrained('users');
 
