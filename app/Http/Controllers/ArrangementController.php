@@ -11,9 +11,6 @@ use Illuminate\Support\Facades\Storage;
 
 class ArrangementController extends Controller
 {
-    /**
-     * Affiche le formulaire de création d'un arrangement pour une partition donnée.
-     */
     public function create(Partition $partition)
     {
         Gate::authorize('create', Arrangement::class);
@@ -21,9 +18,6 @@ class ArrangementController extends Controller
         return view('arrangements.create', compact('partition'));
     }
 
-    /**
-     * Enregistre le nouvel arrangement.
-     */
     public function store(Request $request, Partition $partition)
     {
         Gate::authorize('create', Arrangement::class);
@@ -51,9 +45,6 @@ class ArrangementController extends Controller
             ->with('success', 'Arrangement créé avec succès !');
     }
 
-    /**
-     * Affiche le formulaire d'édition d'un arrangement.
-     */
     public function edit(Arrangement $arrangement)
     {
         Gate::authorize('update', $arrangement);
@@ -61,9 +52,6 @@ class ArrangementController extends Controller
         return view('arrangements.edit', compact('arrangement'));
     }
 
-    /**
-     * Met à jour un arrangement.
-     */
     public function update(Request $request, Arrangement $arrangement)
     {
         Gate::authorize('update', $arrangement);
@@ -93,20 +81,14 @@ class ArrangementController extends Controller
             ->with('success', 'Arrangement mis à jour avec succès !');
     }
 
-    /**
-     * Supprime un arrangement.
-     */
     public function destroy(Arrangement $arrangement)
     {
-        // Vérification des permissions : admin ou propriétaire
         Gate::authorize('delete', $arrangement);
 
-        // 1️⃣ Supprimer le fichier audio si présent
         if ($arrangement->fichier_audio && Storage::disk('public')->exists($arrangement->fichier_audio)) {
             Storage::disk('public')->delete($arrangement->fichier_audio);
         }
 
-        // 2️⃣ Supprimer les relations pivot pour éviter les contraintes
         if ($arrangement->instruments()->exists()) {
             $arrangement->instruments()->detach();
         }
@@ -115,16 +97,62 @@ class ArrangementController extends Controller
             $arrangement->likes()->detach();
         }
 
-        // 3️⃣ Supprimer les commentaires liés
         if ($arrangement->commentaires()->exists()) {
             $arrangement->commentaires()->delete();
         }
 
-        // 4️⃣ Supprimer l'arrangement
-        $partition = $arrangement->partition; // On garde la partition pour la redirection
+        $partition = $arrangement->partition;
         $arrangement->delete();
 
         return redirect()->route('partitions.show', $partition)
             ->with('success', 'Arrangement supprimé avec succès.');
+    }
+
+    //like et com
+
+    public function show(Arrangement $arrangement)
+    {
+        $arrangement->load('commentaires.user', 'likes');
+
+        $likesCount = $arrangement->likes()->wherePivot('est_like', true)->count();
+        $userLiked = Auth::check()
+            ? $arrangement->likes()->where('id_user', Auth::id())->wherePivot('est_like', true)->exists()
+            : false;
+
+        return view('arrangements.show', compact('arrangement', 'likesCount', 'userLiked'));
+    }
+
+    public function storeCommentaire(Request $request, Arrangement $arrangement)
+    {
+        $request->validate([
+            'titre' => 'required|string|max:100',
+            'contenu' => 'required|string',
+            'note' => 'required|numeric|between:0,5',
+        ]);
+
+        $arrangement->commentaires()->create([
+            'id_user' => Auth::id(),
+            'titre' => $request->titre,
+            'contenu' => $request->contenu,
+            'note' => $request->note,
+        ]);
+
+        return back()->with('success', 'Commentaire ajouté !');
+    }
+
+    public function toggleLike(Arrangement $arrangement)
+    {
+        $userId = Auth::id();
+
+        $exists = $arrangement->likes()->where('id_user', $userId)->exists();
+
+        if ($exists) {
+            $current = $arrangement->likes()->where('id_user', $userId)->first();
+            $arrangement->likes()->updateExistingPivot($userId, ['est_like' => !$current->pivot->est_like]);
+        } else {
+            $arrangement->likes()->attach($userId, ['est_like' => true]);
+        }
+
+        return back();
     }
 }
