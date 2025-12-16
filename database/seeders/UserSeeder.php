@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
             'name' => 'Jean Lepetit',
             'email' => 'Jean.Lepetit@domain.fr',
             'password' => Hash::make('GrosSecret25'),
-            'role' => 'utilisateur',
+            'role' => 'user',
             'date_creation' => now()->format('Y-m-d'),
             'email_verified_at' => now(),
         ]);
@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
             'name' => 'Robert Manitou',
             'email' => 'Robert.Manitou@domain.fr',
             'password' => Hash::make('GrosSecret25'),
-            'role' => 'administrateur',
+            'role' => 'admin',
             'date_creation' => now()->format('Y-m-d'),
             'email_verified_at' => now(),
         ]);

@@ -12,7 +12,7 @@
 <x-navbar />
 
 <main class="flex-grow container mx-auto px-6 py-8">
-    @yield('content')
+    @yield('content')  {{ $slot }}
 </main>
 
 <x-footer />

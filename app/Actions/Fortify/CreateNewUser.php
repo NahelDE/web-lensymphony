@@ -36,7 +36,7 @@ class CreateNewUser implements CreatesNewUsers
             'name' => $input['nom'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'role' => 'utilisateur', // Rôle par défaut [cite: 88]
+            'role' => 'user', // Rôle par défaut [cite: 88]
             'date_creation' => now(), // Ajouté car présent dans ta BDD
         ]);
     }
