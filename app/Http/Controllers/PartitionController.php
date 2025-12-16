@@ -16,35 +16,24 @@ class PartitionController extends Controller
      */
     public function index(Request $request)
     {
-        // Initialisation de la requête avec la relation créateur pour éviter les problèmes N+1
         $query = Partition::with('createur');
 
-        // --- LOGIQUE DE FILTRAGE ---
-
-        // Filtrage par nom de la partition (Titre)
         if ($request->filled('search')) {
             $query->where('nom', 'like', '%' . $request->search . '%');
         }
 
-        // Filtrage par catégorie (Genre)
         if ($request->filled('categorie')) {
             $query->where('categorie', $request->categorie);
         }
 
-        // Filtrage par compositeur (recherche dans le nom de l'utilisateur lié)
         if ($request->filled('compositeur')) {
             $query->whereHas('createur', function ($q) use ($request) {
                 $q->where('name', 'like', '%' . $request->compositeur . '%');
             });
         }
 
-
-
-        // Pagination à 9 éléments par page pour que ce soit plus beau, en vrai ça rend bcp mieux
-        // withQueryString() permet de conserver les filtres lors du changement de page du coup
         $partitions = $query->latest('date_creation')->paginate(9)->withQueryString();
 
-        // Récupération des catégories uniques pour le menu déroulant du filtre
         $categories = Partition::whereNotNull('categorie')
             ->distinct()
             ->pluck('categorie');
@@ -61,17 +50,16 @@ class PartitionController extends Controller
     }
 
     /**
-     * Affiche le formulaire de création (réservé aux utilisateurs autorisés).
+     * Affiche le formulaire de création.
      */
     public function create()
     {
         Gate::authorize('create', Partition::class);
-
         return view('partitions.create');
     }
 
     /**
-     * Enregistre une nouvelle partition en base de données.
+     * Enregistre une nouvelle partition.
      */
     public function store(Request $request)
     {
@@ -82,18 +70,23 @@ class PartitionController extends Controller
             'categorie' => 'nullable|string|max:100',
             'description' => 'nullable|string',
             'fichier_musicxml' => 'nullable|file|mimes:xml,musicxml|max:10240',
+            'fichier_pdf' => 'nullable|file|mimes:pdf|max:20480',
         ]);
 
-        $path = null;
-        if ($request->hasFile('fichier_musicxml')) {
-            $path = $request->file('fichier_musicxml')->store('partitions', 'public');
-        }
+        $musicxmlPath = $request->hasFile('fichier_musicxml')
+            ? $request->file('fichier_musicxml')->store('partitions/musicxml', 'public')
+            : null;
+
+        $pdfPath = $request->hasFile('fichier_pdf')
+            ? $request->file('fichier_pdf')->store('partitions/pdf', 'public')
+            : null;
 
         Partition::create([
             'nom' => $validated['titre'],
             'categorie' => $validated['categorie'] ?? null,
             'description' => $validated['description'] ?? null,
-            'fichier_musicxml' => $path,
+            'fichier_musicxml' => $musicxmlPath,
+            'fichier_pdf' => $pdfPath,
             'id_createur' => Auth::id(),
             'date_creation' => now(),
         ]);
@@ -108,7 +101,6 @@ class PartitionController extends Controller
     public function edit(Partition $partition)
     {
         Gate::authorize('update', $partition);
-
         return view('partitions.edit', compact('partition'));
     }
 
@@ -124,6 +116,7 @@ class PartitionController extends Controller
             'categorie' => 'nullable|string|max:100',
             'description' => 'nullable|string',
             'fichier_musicxml' => 'nullable|file|mimes:xml,musicxml|max:10240',
+            'fichier_pdf' => 'nullable|file|mimes:pdf|max:20480',
         ]);
 
         $dataToUpdate = [
@@ -132,14 +125,20 @@ class PartitionController extends Controller
             'description' => $validated['description'],
         ];
 
+        // MusicXML
         if ($request->hasFile('fichier_musicxml')) {
-            // Suppression de l'ancien fichier si un nouveau est uploadé
             if ($partition->fichier_musicxml && Storage::disk('public')->exists($partition->fichier_musicxml)) {
                 Storage::disk('public')->delete($partition->fichier_musicxml);
             }
+            $dataToUpdate['fichier_musicxml'] = $request->file('fichier_musicxml')->store('partitions/musicxml', 'public');
+        }
 
-            $path = $request->file('fichier_musicxml')->store('partitions', 'public');
-            $dataToUpdate['fichier_musicxml'] = $path;
+        // PDF
+        if ($request->hasFile('fichier_pdf')) {
+            if ($partition->fichier_pdf && Storage::disk('public')->exists($partition->fichier_pdf)) {
+                Storage::disk('public')->delete($partition->fichier_pdf);
+            }
+            $dataToUpdate['fichier_pdf'] = $request->file('fichier_pdf')->store('partitions/pdf', 'public');
         }
 
         $partition->update($dataToUpdate);
@@ -149,7 +148,7 @@ class PartitionController extends Controller
     }
 
     /**
-     * Supprime une partition et son fichier associé.
+     * Supprime une partition et ses fichiers.
      */
     public function destroy(Partition $partition)
     {
@@ -159,6 +158,10 @@ class PartitionController extends Controller
             Storage::disk('public')->delete($partition->fichier_musicxml);
         }
 
+        if ($partition->fichier_pdf && Storage::disk('public')->exists($partition->fichier_pdf)) {
+            Storage::disk('public')->delete($partition->fichier_pdf);
+        }
+
         $partition->delete();
 
         return redirect()->route('partitions.index')
@@ -166,16 +169,28 @@ class PartitionController extends Controller
     }
 
     /**
-     * Gère le téléchargement du fichier MusicXML.
+     * Télécharge le fichier MusicXML.
      */
-    public function download(Partition $partition)
+    public function downloadMusicXML(Partition $partition)
     {
         if (!$partition->fichier_musicxml || !Storage::disk('public')->exists($partition->fichier_musicxml)) {
-            return back()->withErrors(['msg' => 'Le fichier est introuvable sur le serveur.']);
+            return back()->withErrors(['msg' => 'Le fichier MusicXML est introuvable sur le serveur.']);
         }
 
-        $nomFichier = Str::slug($partition->nom) . '.musicxml';
+        $fileName = Str::slug($partition->nom) . '.musicxml';
+        return Storage::disk('public')->download($partition->fichier_musicxml, $fileName);
+    }
 
-        return Storage::disk('public')->download($partition->fichier_musicxml, $nomFichier);
+    /**
+     * Télécharge le fichier PDF.
+     */
+    public function downloadPDF(Partition $partition)
+    {
+        if (!$partition->fichier_pdf || !Storage::disk('public')->exists($partition->fichier_pdf)) {
+            return back()->withErrors(['msg' => 'Le fichier PDF est introuvable sur le serveur.']);
+        }
+
+        $fileName = Str::slug($partition->nom) . '.pdf';
+        return Storage::disk('public')->download($partition->fichier_pdf, $fileName);
     }
 }

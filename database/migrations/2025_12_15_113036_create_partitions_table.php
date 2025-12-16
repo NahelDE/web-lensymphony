@@ -20,7 +20,8 @@ return new class extends Migration
             $table->string('categorie', 100);
 
             $table->text('description')->nullable(); // Utiliser TEXT ou VARCHAR(500)
-            $table->string('fichier_musicxml', 255)->nullable();; // Chemin du fichier (Non nullable si obligatoire)
+            $table->string('fichier_musicxml', 255)->nullable(); // Chemin du fichier (Non nullable si obligatoire)
+            $table->string('fichier_pdf', 255)->nullable();       // PDF
 
             $table->timestamps();
         });
