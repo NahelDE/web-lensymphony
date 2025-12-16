@@ -1,4 +1,4 @@
-<x-layout.app title="Modifier le Profil - {{ Auth::user()->name }}">
+<x-layouts.app title="Modifier le Profil - {{ Auth::user()->name }}">
 
     {{-- py-10 conservé pour l'espacement vertical --}}
     <div class="py-10">
@@ -31,7 +31,7 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ url('/profil') }}">
+                    <form method="POST" action="{{ route('profile.update') }}">
                         @csrf
                         @method('PATCH')
 
@@ -42,16 +42,16 @@
 
                                 {{-- Champ Prénom --}}
                                 <div>
-                                    <x-label for="prenom" class="text-gray-300 mb-1" value="Prénom" />
-                                    <x-input id="prenom" type="text" name="prenom" :value="old('prenom', Auth::user()->prenom)" required autofocus autocomplete="given-name"
+                                    <label for="prenom" class="block text-sm font-medium text-gray-300 mb-1">Prénom</label>
+                                    <input id="prenom" type="text" name="prenom" :value="old('prenom', Auth::user()->prenom)" required autofocus autocomplete="given-name"
                                              class="w-full bg-gray-700/50 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('prenom') border-red-500 @enderror" />
                                     @error('prenom') <p class="text-red-400 text-xs italic mt-1">{{ $message }}</p> @enderror
                                 </div>
 
                                 {{-- Champ Nom --}}
                                 <div>
-                                    <x-label for="nom" class="text-gray-300 mb-1" value="Nom de famille" />
-                                    <x-input id="nom" type="text" name="nom" :value="old('nom', Auth::user()->nom)" required autocomplete="family-name"
+                                    <label for="nom" class="block text-sm font-medium text-gray-300 mb-1">Nom de famille</label>
+                                    <input id="nom" type="text" name="nom" :value="old('nom', Auth::user()->nom)" required autocomplete="family-name"
                                              class="w-full bg-gray-700/50 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('nom') border-red-500 @enderror" />
                                     @error('nom') <p class="text-red-400 text-xs italic mt-1">{{ $message }}</p> @enderror
                                 </div>
@@ -59,8 +59,8 @@
 
                             {{-- Champ E-mail --}}
                             <div>
-                                <x-label for="email" class="text-gray-300 mb-1" value="Adresse E-mail" />
-                                <x-input id="email" type="email" name="email" :value="old('email', Auth::user()->email)" required autocomplete="username"
+                                <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Adresse E-mail</label>
+                                <input id="email" type="email" name="email" :value="old('email', Auth::user()->email)" required autocomplete="username"
                                          class="w-full bg-gray-700/50 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('email') border-red-500 @enderror" />
                                 @error('email') <p class="text-red-400 text-xs italic mt-1">{{ $message }}</p> @enderror
                             </div>
@@ -71,7 +71,7 @@
                         <div class="flex items-center justify-end mt-10 space-x-4">
 
                             {{-- Bouton Annuler (style sombre, utilise la couleur de bordure gris-700) --}}
-                            <a href="{{ url('/profil') }}"
+                            <a href="{{ route('profile.show') }}"
                                class="px-5 py-2 border border-gray-700 text-base font-medium rounded-full text-gray-300 bg-gray-800 hover:bg-gray-700 transition duration-150 ease-in-out">
                                 Annuler
                             </a>
@@ -87,4 +87,4 @@
             </div>
         </div>
     </div>
-</x-layout.app>
+</x-layouts.app>
