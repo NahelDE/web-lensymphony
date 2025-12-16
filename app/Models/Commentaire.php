@@ -29,4 +29,9 @@ class Commentaire extends Model
     {
         return $this->belongsTo(User::class, 'id_user');
     }
+
+    public function canModify($user)
+    {
+        return $user->id === $this->id_user || $user->role === 'admin';
+    }
 }

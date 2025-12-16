@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentaireController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartitionController;
 use App\Http\Controllers\ProfileController;
@@ -8,18 +9,14 @@ use App\Http\Controllers\ArrangementController;
 Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
-
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
-
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/partitions/create', [PartitionController::class, 'create'])->name('partitions.create');
     Route::post('/partitions', [PartitionController::class, 'store'])->name('partitions.store');
-
     Route::get('/partitions/{partition}/edit', [PartitionController::class, 'edit'])->name('partitions.edit');
     Route::put('/partitions/{partition}', [PartitionController::class, 'update'])->name('partitions.update');
-
     Route::delete('/partitions/{partition}', [PartitionController::class, 'destroy'])->name('partitions.destroy');
 
     /* =======================
@@ -55,8 +52,13 @@ Route::middleware('auth')->group(function () {
         ->name('arrangements.like');
     Route::post('/arrangements/{arrangement}/dislike', [ArrangementController::class, 'dislike'])
         ->name('arrangements.dislike');
-    Route::post('/arrangements/{arrangement}/generate', [ArrangementController::class, 'generate'])
-        ->name('arrangements.generate');
+
+    /* =======================
+     * COMMENTAIRES CRUD
+     * ======================= */
+    Route::get('/commentaires/{commentaire}/edit', [CommentaireController::class, 'edit'])->name('commentaires.edit');
+    Route::put('/commentaires/{commentaire}', [CommentaireController::class, 'update'])->name('commentaires.update');
+    Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])->name('commentaires.destroy');
 });
 
 /* =======================

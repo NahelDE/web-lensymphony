@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Arrangement;
+use App\Models\Commentaire;
 use App\Models\Partition;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -114,7 +115,9 @@ class ArrangementController extends Controller
 
     public function show(Arrangement $arrangement)
     {
-        $arrangement->load('commentaires.user', 'likes');
+        $arrangement->load(['commentaires' => function($query) {
+            $query->orderBy('created_at', 'desc'); // du plus récent au plus vieux
+        }, 'commentaires.user', 'likes']);
 
         $likesCount = $arrangement->likes()->wherePivot('est_like', true)->count();
         $dislikesCount = $arrangement->likes()->wherePivot('est_like', false)->count();
