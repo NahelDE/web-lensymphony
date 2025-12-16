@@ -182,7 +182,7 @@ instrument "1" -- "*" piste : id_instrument
 @enduml
 ```
 
-# Tableau de répartition des tâches :
+# Tableau de répartition des tâches Jalon 1:
 |                      Tâche                       |     Membre      | Issue |
 |:------------------------------------------------:|:---------------:|:-----:|
 |       Création et initialisation du projet       |       Léo       |  #1   |
@@ -193,3 +193,15 @@ instrument "1" -- "*" piste : id_instrument
 |         Migrations & Seeders & Eloquent          |      Nahel      |  #8   |
 |   Configuration du projet (db;.env;.gitignore)   |      Nahel      |  #5   |
 | Tableau de répartition des tâches & présentation |       Léo       |  #7   |
+
+
+# Tableau de répartition des tâches Jalon 2:
+|                      Tâche                       |       Membre        | Issue |
+|:------------------------------------------------:|:-------------------:|:-----:|
+|         Gestion des profils utilisateurs         |       Maxence       |  #11  |
+|               Adaptation des views               | Abderahmane & Nahel |  #13  |
+|        Rôles utilisateurs et permissions         |     Abderahmane     |  #12  |
+| Composant blade authentification , vue associées |         Léo         |  #10  |
+|          Authentification avec fortify           |  Léo & Abderahmane  |  #9   |
+|              Tableau de répartition              |        Nahel        |  #15  |
+
