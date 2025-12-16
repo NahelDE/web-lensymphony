@@ -10,7 +10,6 @@ class ArrangementFactory extends Factory
 {
     public function definition(): array
     {
-        // S'assurer qu'il y a des partitions et des arrangeurs
         $partitionId = Partition::inRandomOrder()->first()->id;
         $arrangeurId = User::where('role', 'arrangeur')->inRandomOrder()->first()->id ?? User::inRandomOrder()->first()->id;
 

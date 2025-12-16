@@ -17,7 +17,7 @@ class PartitionPolicy
         if ($user->role === 'admin') {
             return true;
         }
-        return null; // Si pas admin, on continue les vérifications normales
+        return null;
     }
 
     /**
@@ -51,7 +51,6 @@ class PartitionPolicy
      */
     public function update(User $user, Partition $partition): bool
     {
-        // On vérifie si l'ID de l'utilisateur correspond à l'ID du créateur de la partition
         return $user->id === $partition->id_createur;
     }
 

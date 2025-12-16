@@ -31,7 +31,6 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'date_creation' => 'date',
-//        'password' => 'hashed',
     ];
 
     public function partitions(): HasMany
@@ -52,7 +51,7 @@ class User extends Authenticatable
     public function likes(): BelongsToMany
     {
         return $this->belongsToMany(Arrangement::class, 'like', 'id_user', 'id_arrangement')
-            ->withPivot('est_like') // Inclure le champ boolean like/dislike
+            ->withPivot('est_like')
             ->withTimestamps();
     }
 }

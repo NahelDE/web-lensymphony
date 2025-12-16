@@ -25,10 +25,9 @@ class CreateNewUser implements CreatesNewUsers
             'password' => [
                 'required',
                 'string',
-                // Voici la règle stricte du PDF
                 Password::min(8)
-                    ->mixedCase() // Majuscule + Minuscule
-                    ->numbers(),   // Chiffre
+                    ->mixedCase()
+                    ->numbers(),
             ],
         ])->validate();
 
@@ -36,8 +35,8 @@ class CreateNewUser implements CreatesNewUsers
             'name' => $input['nom'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'role' => 'user', // Rôle par défaut [cite: 88]
-            'date_creation' => now(), // Ajouté car présent dans ta BDD
+            'role' => 'user',
+            'date_creation' => now(),
         ]);
     }
 }
