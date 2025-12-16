@@ -43,10 +43,12 @@
                                         </button>
                                     @endcan
                                 @else
-                                    <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
-                                          class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
-                                        Supprimer
-                                    </span>
+                                    @can('delete', $partition)
+                                        <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
+                                              class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
+                                            Supprimer
+                                        </span>
+                                    @endcan
                                 @endif
                         </div>
                     </div>

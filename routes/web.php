@@ -31,7 +31,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/arrangements/{arrangement}', [ArrangementController::class, 'destroy'])->name('arrangements.destroy');
 });
 
-Route::get('/', [PartitionController::class, 'index'])->name('accueil');
+
+Route::get('/', [PartitionController::class, 'home'])->name('accueil');
 
 Route::view('/a-propos', 'statics.apropos')->name('apropos');
 Route::view('/contact', 'statics.contact')->name('contact');

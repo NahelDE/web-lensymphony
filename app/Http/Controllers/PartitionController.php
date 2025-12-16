@@ -42,7 +42,7 @@ class PartitionController extends Controller
 
         // Pagination à 9 éléments par page pour que ce soit plus beau, en vrai ça rend bcp mieux
         // withQueryString() permet de conserver les filtres lors du changement de page du coup
-        $partitions = $query->latest('date_creation')->paginate(9)->withQueryString();
+        $partitions = $query->latest('date_creation')->paginate(12)->withQueryString();
 
         // Récupération des catégories uniques pour le menu déroulant du filtre
         $categories = Partition::whereNotNull('categorie')
@@ -177,5 +177,24 @@ class PartitionController extends Controller
         $nomFichier = Str::slug($partition->nom) . '.musicxml';
 
         return Storage::disk('public')->download($partition->fichier_musicxml, $nomFichier);
+    }
+
+    public function home(Request $request)
+    {
+        // 1. Récupération d'un ensemble aléatoire de partitions (pour "À la Une")
+        // Pas de pagination pour la page d'accueil, juste un échantillon limité.
+        $partitions = Partition::with('createur')
+            ->inRandomOrder() // <-- SÉLECTION ALÉATOIRE
+            ->limit(6)       // Limiter le nombre d'éléments
+            ->get();         // Récupérer la collection
+
+        // 2. Récupération des catégories (cette partie est conservée si les filtres sont aussi sur la page d'accueil,
+        // mais si c'est juste pour la liste complète (/partitions), vous pouvez la supprimer ici)
+        $categories = Partition::whereNotNull('categorie')
+            ->distinct()
+            ->pluck('categorie');
+
+        // Assurez-vous que la vue 'statics.accueil' utilise les variables appropriées
+        return view('statics.accueil', compact('partitions', 'categories'));
     }
 }

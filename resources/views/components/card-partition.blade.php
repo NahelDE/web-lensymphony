@@ -67,10 +67,11 @@
                             </form>
                         @endcan
                     @else
-                        {{-- Afficher un bouton désactivé ou un texte pour indiquer pourquoi la suppression est impossible --}}
-                        <span class="text-gray-400 text-sm font-medium cursor-not-allowed" title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s).">
-                        Supprimer
-                    </span>
+                        @can('delete', $partition)
+                            <span class="text-gray-400 text-sm font-medium cursor-not-allowed" title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s).">
+                                Supprimer
+                            </span>
+                        @endcan
                     @endif
             </div>
         </div>
