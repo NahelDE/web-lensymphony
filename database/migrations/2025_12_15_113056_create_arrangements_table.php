@@ -14,14 +14,12 @@ return new class extends Migration
         Schema::create('arrangement', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('id_partition')->constrained('partition');
-
-            $table->foreignId('id_arrangeur')->constrained('users');
-
             $table->string('nom', 100);
 
             $table->text('description')->nullable();
             $table->string('fichier_audio', 255)->nullable(); // Le fichier audio n'est pas obligatoire dès la création
+            $table->foreignId('id_partition')->constrained('partition')->onDelete('cascade');
+            $table->foreignId('id_arrangeur')->constrained('users')->onDelete('cascade');
 
             $table->timestamps();
         });

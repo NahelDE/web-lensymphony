@@ -16,7 +16,7 @@
                 à l'arrangement et à l'écoute de partitions musicales au format MusicXML.
             </p>
 
-            <a href="{{ route('partitions') }}"
+            <a href="{{ route('partitions.index') }}"
                class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-bold rounded-full shadow-lg text-gray-900 bg-yellow-400 hover:bg-yellow-300 transition duration-300 transform hover:scale-105">
                 Explorer les Partitions
                 <svg class="ml-2 -mr-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
@@ -60,7 +60,7 @@
                 Consultez instantanément toutes les partitions disponibles dans l’application. Une bibliothèque en constante évolution.
             </p>
             <x-slot name="footer">
-                <a href="{{ route('partitions') }}" class="text-sm font-semibold text-blue-600 hover:text-blue-500 transition-colors dark:text-blue-400">
+                <a href="{{ route('partitions.index') }}" class="text-sm font-semibold text-blue-600 hover:text-blue-500 transition-colors dark:text-blue-400">
                     Accès libre et immédiat
                 </a>
             </x-slot>
