@@ -11,26 +11,29 @@
         </p>
     </div>
 
-    {{-- LECTEUR AUDIO HTML5 (Le bouton "Jouer" est intégré aux contrôles du lecteur) --}}
-    <div class="mb-4 pt-2 border-t border-gray-200">
-        @if ($arrangement->fichier_audio)
-            <audio controls class="w-full h-10">
-                {{-- Amélioration pour la détection du type MIME basée sur le chemin --}}
-                <source src="{{ asset('storage/' . $arrangement->fichier_audio) }}"
-                        type="{{ 'audio/' . pathinfo($arrangement->fichier_audio, PATHINFO_EXTENSION) }}">
-                Votre navigateur ne supporte pas la lecture audio.
-            </audio>
-        @else
-            <div class="p-3 bg-yellow-100 rounded text-sm text-yellow-800">
-                Fichier audio manquant.
-            </div>
-        @endif
-    </div>
-    {{-- FIN LECTEUR AUDIO --}}
 
-
-    {{-- Boutons d'action : Modifier / Supprimer / Générer (si nécessaire) --}}
+    {{-- Boutons d'action : Voir / Jouer / Modifier / Supprimer / Générer --}}
     <div class="mt-4 flex flex-col sm:flex-row sm:space-x-2 space-y-2 sm:space-y-0 justify-end">
+
+        {{-- BOUTON VOIR (détails de l'arrangement) --}}
+        <a href="#"
+           class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded transition w-full sm:w-auto text-center font-medium">
+            Voir
+        </a>
+
+        {{-- BOUTON JOUER --}}
+        @if ($arrangement->fichier_audio)
+            <button id="play-btn-{{ $arrangement->id }}"
+                    type="button"
+                    onclick="(function(){const a=document.getElementById('audio-{{ $arrangement->id }}'); const b=document.getElementById('play-btn-{{ $arrangement->id }}'); if(!a) return; if(a.paused){ a.play(); b.innerText='Pause'; } else { a.pause(); b.innerText='Jouer'; } a.addEventListener('ended', function(){ b.innerText='Jouer'; }); })()"
+                    class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded transition w-full sm:w-auto font-medium">
+                Jouer
+            </button>
+        @else
+            <button disabled aria-disabled="true" class="bg-green-300 text-white px-3 py-2 rounded transition w-full sm:w-auto font-medium cursor-not-allowed">
+                Jouer
+            </button>
+        @endif
 
         {{-- Bouton MODIFIER --}}
         @can('update', $arrangement)
@@ -67,7 +70,6 @@
     </div>
 </div>
 
-{{-- 2. Inclusion de la Modale de Suppression (à placer après le div principal) --}}
 <x-modales.delete-modale
     id="delete-arrangement-modal-{{ $arrangement->id }}"
     :nom="$arrangement->nom"
