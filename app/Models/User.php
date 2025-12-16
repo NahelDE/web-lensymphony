@@ -68,4 +68,10 @@ class User extends Authenticatable
     {
         return isset(explode(' ', $this->name)[1]) ? implode(' ', array_slice(explode(' ', $this->name), 1)) : '';
     }
+
+    public function isAdmin()
+    {
+        return $this->role === 'admin'; // ou 'ADMIN', selon comment tu stockes le rôle
+    }
+
 }

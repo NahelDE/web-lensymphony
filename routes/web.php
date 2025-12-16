@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentaireController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartitionController;
 use App\Http\Controllers\ProfileController;
@@ -7,11 +8,17 @@ use App\Http\Controllers\ArrangementController;
 
 Route::middleware('auth')->group(function () {
 
+    /* =======================
+     * PROFIL
+     * ======================= */
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    /* =======================
+     * PARTITIONS
+     * ======================= */
     Route::get('/partitions/create', [PartitionController::class, 'create'])->name('partitions.create');
     Route::post('/partitions', [PartitionController::class, 'store'])->name('partitions.store');
     Route::get('/partitions/{partition}/edit', [PartitionController::class, 'edit'])->name('partitions.edit');
@@ -41,7 +48,7 @@ Route::middleware('auth')->group(function () {
         ->name('arrangements.destroy');
 
     /* =======================
-     * ARRANGEMENTS - SHOW / LIKE / COMMENTAIRE
+     * ARRANGEMENTS - SHOW / LIKE / DISLIKE / COMMENTAIRE
      * ======================= */
     Route::get('/arrangements/{arrangement}', [ArrangementController::class, 'show'])
         ->name('arrangements.show');
@@ -51,6 +58,13 @@ Route::middleware('auth')->group(function () {
         ->name('arrangements.like');
     Route::post('/arrangements/{arrangement}/dislike', [ArrangementController::class, 'dislike'])
         ->name('arrangements.dislike');
+
+    /* =======================
+     * COMMENTAIRES CRUD
+     * ======================= */
+    Route::get('/commentaires/{commentaire}/edit', [CommentaireController::class, 'edit'])->name('commentaires.edit');
+    Route::put('/commentaires/{commentaire}', [CommentaireController::class, 'update'])->name('commentaires.update');
+    Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])->name('commentaires.destroy');
 });
 
 /* =======================
