@@ -96,6 +96,23 @@
                             Télécharger PDF
                         </a>
 
+                        {{-- Bouton PDF (toujours affiché) --}}
+                        <a
+                            @if($partition->fichier_pdf)
+                                href="{{ asset('storage/' . $partition->fichier_pdf) }}" target="_blank"
+                            class="flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition"
+                            @else
+                                href="#"
+                            class="flex items-center bg-gray-200 text-gray-500 font-bold py-2 px-4 rounded cursor-not-allowed pointer-events-none"
+                            @endif
+                        >
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            Ouvrir PDF
+                        </a>
+
 
                     @if(!$partition->fichier_musicxml && !$partition->fichier_pdf)
                             <span class="text-gray-400 italic text-sm">Aucun fichier disponible</span>
