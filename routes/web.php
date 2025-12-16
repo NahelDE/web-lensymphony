@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentaireController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartitionController;
 use App\Http\Controllers\ProfileController;
@@ -36,6 +37,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/arrangements/{arrangement}/edit', [ArrangementController::class, 'edit'])->name('arrangements.edit');
     Route::put('/arrangements/{arrangement}', [ArrangementController::class, 'update'])->name('arrangements.update');
     Route::delete('/arrangements/{arrangement}', [ArrangementController::class, 'destroy'])->name('arrangements.destroy');
+
+    Route::get('/arrangements/{arrangement}', [ArrangementController::class, 'show'])
+        ->name('arrangements.show');
+    Route::post('/arrangements/{arrangement}/commentaire', [ArrangementController::class, 'storeCommentaire'])
+        ->name('arrangements.commentaire.store');
+    Route::post('/arrangements/{arrangement}/like', [ArrangementController::class, 'like'])
+        ->name('arrangements.like');
+    Route::post('/arrangements/{arrangement}/dislike', [ArrangementController::class, 'dislike'])
+        ->name('arrangements.dislike');
 });
 
 

@@ -10,6 +10,7 @@
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
 
+                    {{-- Infos de l'utilisateur --}}
                     <div class="flex items-center justify-between mb-6">
                         <div>
                             <h3 class="text-2xl font-bold">{{ $user->name }}</h3>
@@ -21,10 +22,8 @@
 
                         <div class="h-20 w-20 rounded-full overflow-hidden flex items-center justify-center border-4 border-white dark:border-gray-800 shadow-lg">
                             @if ($user->avatar)
-
                                 <img src="{{ asset('storage/' . $user->avatar) }}" alt="Photo de profil de {{ $user->name }}" class="object-cover h-full w-full">
                             @else
-
                                 <div class="h-full w-full bg-indigo-500 flex items-center justify-center text-white text-3xl font-bold uppercase">
                                     {{ substr($user->name, 0, 1) }}
                                 </div>
@@ -32,6 +31,7 @@
                         </div>
                     </div>
 
+                    {{-- Infos complémentaires --}}
                     <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
                         <dl class="divide-y divide-gray-200 dark:divide-gray-700">
                             <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
@@ -50,6 +50,7 @@
                         </dl>
                     </div>
 
+                    {{-- Boutons de navigation --}}
                     <div class="mt-8 flex justify-end gap-4">
                         <a href="{{ route('partitions.index') }}" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">
                             Retour
@@ -58,6 +59,16 @@
                             Modifier mes informations
                         </a>
                     </div>
+
+                    <div class="space-y-4">
+                        @forelse($user->commentaires as $commentaire)
+                            <x-card-commentaire :commentaire="$commentaire" />
+                        @empty
+                            <p class="text-gray-500 italic">Vous n'avez pas encore laissé de commentaires.</p>
+                        @endforelse
+                    </div>
+
+
                 </div>
             </div>
         </div>
