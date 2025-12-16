@@ -75,21 +75,27 @@
 
                             <div>
                                 <label for="prenom" class="block text-sm font-medium text-gray-300 mb-1">Prénom</label>
-                                <input id="prenom" type="text" name="prenom" value="{{ old('prenom', Auth::user()->prenom) }}" required autofocus autocomplete="given-name"
+                                <input id="prenom" type="text" name="prenom"
+                                       value="{{ old('prenom', $user->prenom) }}"
+                                       required autofocus autocomplete="given-name"
                                        class="w-full bg-gray-700/50 border rounded-lg p-3 text-white placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('prenom') border-red-500 @enderror" />
                                 @error('prenom') <p class="text-red-400 text-xs italic mt-1">{{ $message }}</p> @enderror
                             </div>
 
                             <div>
                                 <label for="nom" class="block text-sm font-medium text-gray-300 mb-1">Nom de famille</label>
-                                <input id="nom" type="text" name="nom" value="{{ old('nom', Auth::user()->nom) }}" required autocomplete="family-name"
+                                <input id="nom" type="text" name="nom"
+                                       value="{{ old('nom', $user->nom) }}"
+                                       required autocomplete="family-name"
                                        class="w-full bg-gray-700/50 border rounded-lg p-3 text-white placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('nom') border-red-500 @enderror" />
                                 @error('nom') <p class="text-red-400 text-xs italic mt-1">{{ $message }}</p> @enderror
                             </div>
 
                             <div>
                                 <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Adresse E-mail</label>
-                                <input id="email" type="email" name="email" value="{{ old('email', Auth::user()->email) }}" required autocomplete="username"
+                                <input id="email" type="email" name="email"
+                                       value="{{ old('email', $user->email) }}"
+                                       required autocomplete="username"
                                        class="w-full bg-gray-700/50 border rounded-lg p-3 text-white placeholder-gray-400 focus:border-indigo-500 focus:ring-indigo-500 @error('email') border-red-500 @enderror" />
                                 @error('email') <p class="text-red-400 text-xs italic mt-1">{{ $message }}</p> @enderror
                             </div>

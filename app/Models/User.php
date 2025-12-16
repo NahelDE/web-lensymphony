@@ -54,4 +54,18 @@ class User extends Authenticatable
             ->withPivot('est_like')
             ->withTimestamps();
     }
+
+    //CES DEUX METHODES SERVENT A LA VUE EDIT BLADE, CAR DANS EDIT BLADE ON A UN CHAMPS NOM ET UN CHAMPS PRENOM
+    //ET DANS LA DB ON A UN CHAMPS NAME, DUCOUP POUR old() C CHIANT , IL FAUT DONC FAIRE UNE METHODE QUI RENVOIE
+    //LE NOM ET LE PRENOM
+
+    public function getPrenomAttribute()
+    {
+        return explode(' ', $this->name)[0] ?? '';
+    }
+
+    public function getNomAttribute()
+    {
+        return isset(explode(' ', $this->name)[1]) ? implode(' ', array_slice(explode(' ', $this->name), 1)) : '';
+    }
 }
