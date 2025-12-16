@@ -13,11 +13,16 @@ class ProfileController extends Controller
      * Affiche le profil de l'utilisateur.
      * Correspond à la vue 'users.show'.
      */
-    public function show(Request $request)
+    public function show()
     {
-        return view('users.show', [
-            'user' => $request->user(),
+        $user = Auth::user()->load([
+            'commentaires' => function($query) {
+                $query->orderBy('created_at', 'desc'); // tri du plus récent au plus vieux
+            },
+            'commentaires.arrangement'
         ]);
+
+        return view('users.show', compact('user'));
     }
 
     /**
