@@ -38,16 +38,10 @@ class PartitionController extends Controller
             });
         }
 
-        // --- GESTION DES VUES ---
 
-        // Cas particulier de la page d'accueil (on limite à 6 résultats)
-        if ($request->routeIs('accueil')) {
-            $partitions = $query->latest('date_creation')->take(6)->get();
-            return view('statics.accueil', compact('partitions'));
-        }
 
-        // Page catalogue : Pagination à 9 éléments par page
-        // withQueryString() permet de conserver les filtres lors du changement de page
+        // Pagination à 9 éléments par page pour que ce soit plus beau, en vrai ça rend bcp mieux
+        // withQueryString() permet de conserver les filtres lors du changement de page du coup
         $partitions = $query->latest('date_creation')->paginate(9)->withQueryString();
 
         // Récupération des catégories uniques pour le menu déroulant du filtre
