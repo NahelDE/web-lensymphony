@@ -10,7 +10,6 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
 
-                    {{-- Titre et informations --}}
                     <div class="flex justify-between items-start mb-6">
                         <div>
                             <h1 class="text-3xl font-bold text-gray-900 mb-2">
@@ -28,7 +27,6 @@
                             @endif
                         </div>
 
-                        {{-- Actions Modifier / Supprimer --}}
                         <div class="flex space-x-2">
                             @can('update', $partition)
                                 <a href="{{ route('partitions.edit', $partition) }}"
@@ -37,24 +35,25 @@
                                 </a>
                             @endcan
 
-                            @if ($partition->arrangements->isEmpty())
-                                @can('delete', $partition)
-                                    <button onclick="document.getElementById('delete-modal-{{ $partition->id }}').classList.remove('hidden')"
-                                            type="button"
-                                            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
-                                        Supprimer
-                                    </button>
-                                @endcan
-                            @else
-                                <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
-                                      class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
-                                    Supprimer
-                                </span>
-                            @endif
+                                @if ($partition->arrangements->isEmpty())
+                                    @can('delete', $partition)
+                                        <button onclick="document.getElementById('delete-modal-{{ $partition->id }}').classList.remove('hidden')"
+                                                type="button"
+                                                class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                            Supprimer
+                                        </button>
+                                    @endcan
+                                @else
+                                    @can('delete', $partition)
+                                        <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
+                                              class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
+                                            Supprimer
+                                        </span>
+                                    @endcan
+                                @endif
                         </div>
                     </div>
 
-                    {{-- Description --}}
                     <div class="prose max-w-none text-gray-700 mb-8">
                         <h3 class="text-xl font-semibold mb-2">Description</h3>
                         <p>{{ $partition->description ?? 'Aucune description fournie pour cette œuvre.' }}</p>
@@ -64,33 +63,62 @@
                     <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 flex flex-wrap justify-start items-center space-x-4 mb-6">
 
                         {{-- Bouton MusicXML --}}
-                        @if($partition->fichier_musicxml)
-                            <a href="{{ route('partitions.download.musicxml', $partition) }}"
-                               class="flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                                </svg>
-                                Télécharger MusicXML
-                            </a>
-                        @endif
+                        <a
+                            @if($partition->fichier_musicxml)
+                                href="{{ route('partitions.download.musicxml', $partition) }}"
+                            class="flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition"
+                            @else
+                                href="#"
+                            class="flex items-center bg-gray-200 text-gray-500 font-bold py-2 px-4 rounded cursor-not-allowed pointer-events-none"
+                            @endif
+                        >
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            Télécharger MusicXML
+                        </a>
 
-                        {{-- Bouton PDF --}}
-                        @if($partition->fichier_pdf)
-                            <a href="{{ route('partitions.download.pdf', $partition) }}"
-                               class="flex items-center bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                                </svg>
-                                Télécharger PDF
-                            </a>
-                        @endif
+                        {{-- Bouton PDF (toujours affiché) --}}
+                        <a
+                            @if($partition->fichier_pdf)
+                                href="{{ route('partitions.download.pdf', $partition) }}"
+                            class="flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition"
+                            @else
+                                href="#"
+                            class="flex items-center bg-gray-200 text-gray-500 font-bold py-2 px-4 rounded cursor-not-allowed pointer-events-none"
+                            @endif
+                        >
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            Télécharger PDF
+                        </a>
 
-                        @if(!$partition->fichier_musicxml && !$partition->fichier_pdf)
+                        {{-- Bouton PDF (toujours affiché) --}}
+                        <a
+                            @if($partition->fichier_pdf)
+                                href="{{ asset('storage/' . $partition->fichier_pdf) }}" target="_blank"
+                            class="flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition"
+                            @else
+                                href="#"
+                            class="flex items-center bg-gray-200 text-gray-500 font-bold py-2 px-4 rounded cursor-not-allowed pointer-events-none"
+                            @endif
+                        >
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            Ouvrir PDF
+                        </a>
+
+
+                    @if(!$partition->fichier_musicxml && !$partition->fichier_pdf)
                             <span class="text-gray-400 italic text-sm">Aucun fichier disponible</span>
                         @endif
                     </div>
+
 
                     {{-- Liste des arrangements --}}
                     <div class="mt-8">
@@ -116,7 +144,7 @@
                         @endif
                     </div>
 
-                    {{-- Bouton retour --}}
+
                     <div class="mt-8 pt-6 border-t border-gray-200">
                         <a href="{{ route('partitions.index') }}"
                            class="text-gray-600 hover:text-gray-900 font-medium flex items-center">
