@@ -11,16 +11,16 @@
         </p>
     </div>
 
-    {{-- Checkbox pour contrôler la modale --}}
-    <input type="checkbox" id="modal-toggle-{{ $arrangement->id }}" class="hidden peer" />
-
     {{-- Boutons --}}
     <div class="mt-4 flex flex-col sm:flex-row sm:space-x-2 space-y-2 sm:space-y-0">
-        <label for="modal-toggle-{{ $arrangement->id }}"
-               class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded transition w-full sm:w-auto text-center cursor-pointer">
-            Voir
-        </label>
 
+        {{-- Bouton Voir (redirige vers la page show) --}}
+        <a href="{{ route('arrangements.show', $arrangement) }}"
+           class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded transition w-full sm:w-auto text-center">
+            Voir
+        </a>
+
+        {{-- Bouton Jouer --}}
         <label for="modal-toggle-{{ $arrangement->id }}"
                class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded transition w-full sm:w-auto text-center cursor-pointer">
             Jouer
@@ -48,12 +48,10 @@
         @endcan
     </div>
 
-    {{-- Modale overlay --}}
+    {{-- Modale Jouer --}}
+    <input type="checkbox" id="modal-toggle-{{ $arrangement->id }}" class="hidden peer" />
     <div class="fixed inset-0 hidden peer-checked:flex items-center justify-center z-50">
-        {{-- Fond semi-transparent mais non bloquant, pour voir la page derrière --}}
         <div class="absolute inset-0 bg-black/25"></div>
-
-        {{-- Contenu de la modale --}}
         <div class="relative bg-white rounded-xl p-6 w-80 max-w-full shadow-2xl z-10">
             <h3 class="text-lg font-semibold mb-4">Fonctionnalité non disponible</h3>
             <p class="text-gray-700 mb-6">
@@ -65,4 +63,36 @@
             </label>
         </div>
     </div>
+
+    {{-- Bouton GÉNÉRER (s'affiche si le fichier audio est manquant et si on a les permissions) --}}
+    @if (!$arrangement->fichier_audio)
+        @can('update', $arrangement)
+            @if(isset($instrumentsList) && $instrumentsList->count() > 0)
+                {{-- Formulaire avec sélection d'instruments pour la génération --}}
+                <form action="{{ route('arrangements.generate', $arrangement) }}" method="POST" class="w-full sm:w-auto flex items-center space-x-2">
+                    @csrf
+                    <select name="instruments[]" multiple class="border rounded px-2 py-1 text-sm bg-white">
+                        @foreach($instrumentsList as $inst)
+                            <option value="{{ $inst->nom }}">{{ $inst->nom }}</option>
+                        @endforeach
+                    </select>
+                    <button type="submit"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded transition w-full sm:w-auto font-medium">
+                        Générer (LenSymphony)
+                    </button>
+                </form>
+            @else
+                {{-- Rediriger vers la page détail pour choisir des options --}}
+                <a href="{{ route('arrangements.show', $arrangement) }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded transition w-full sm:w-auto font-medium text-center">
+                    Générer (LenSymphony)
+                </a>
+            @endif
+        @endcan
+    @endif
 </div>
+
+<x-modales.delete-modale
+    id="delete-arrangement-modal-{{ $arrangement->id }}"
+    :nom="$arrangement->nom"
+    :route="route('arrangements.destroy', $arrangement)"
+/>

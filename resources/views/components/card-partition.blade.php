@@ -1,6 +1,6 @@
 @props(['partition'])
 
-<div class="block bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300
+<div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300
             dark:bg-gray-800 border border-gray-200 dark:border-gray-700 h-full flex flex-col">
 
     <div class="p-5 flex flex-col h-full">
@@ -25,7 +25,7 @@
         <div class="text-sm text-gray-600 dark:text-gray-300 mb-6 space-y-2 flex-grow">
 
             <div class="flex items-center">
-                <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor"
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor"
                      viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
@@ -35,7 +35,7 @@
             </div>
 
             <div class="flex items-center">
-                <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor"
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor"
                      viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -55,16 +55,15 @@
             <div class="flex space-x-3">
                     @if ($partition->arrangements->isEmpty())
                         @can('delete', $partition)
-                            <form action="{{ route('partitions.destroy', $partition) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Voulez-vous vraiment supprimer cette partition ?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit"
-                                        class="text-red-600 hover:text-red-800 text-sm font-medium">
-                                    Supprimer
-                                </button>
-                            </form>
+                            {{-- Bouton qui ouvre la modale de suppression --}}
+                            <button type="button"
+                                    onclick="document.getElementById('delete-partition-modal-{{ $partition->id }}').classList.remove('hidden')"
+                                    class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                Supprimer
+                            </button>
+
+                            {{-- Inclusion de la modale générique, id unique par partition --}}
+                            <x-modales.delete-modale :partition="$partition" id="delete-partition-modal-{{ $partition->id }}" />
                         @endcan
                     @else
                         @can('delete', $partition)
@@ -73,8 +72,7 @@
                             </span>
                         @endcan
                     @endif
-            </div>
-        </div>
-
-    </div>
-</div>
+             </div>
+         </div>
+     </div>
+ </div>

@@ -13,7 +13,7 @@ class Commentaire extends Model
     protected $table = 'commentaire';
 
     protected $fillable = [
-        'titre', // Ajouté suite à la relecture du sujet
+        'titre',
         'contenu',
         'note',
         'id_user',
@@ -24,8 +24,14 @@ class Commentaire extends Model
     {
         return $this->belongsTo(Arrangement::class, 'id_arrangement');
     }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user');
+    }
+
+    public function canModify($user)
+    {
+        return $user->id === $this->id_user || $user->role === 'admin';
     }
 }

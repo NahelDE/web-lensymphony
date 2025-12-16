@@ -215,8 +215,19 @@ instrument "1" -- "*" piste : id_instrument
 |            Crud partition             | Abderahmane |  #18  |
 |            Bugfix général             |    Nahel    |  #22  |
 |        Tableau de répartition         |    Nahel    |  #23  |
-|         Validation par email          |     Léo     |  #16  |
 |    Champs pdf et xml téléversable     |    Nahel    |  #24  |
+
+# Tableau de répartition des tâches Jalon 3:
+|             Tâche              |   Membre    | Issue |
+|:------------------------------:|:-----------:|:-----:|
+|        Commentaire/Like        |    Nahel    |  #28  |
+|     Config projet pour xml     |     Léo     |  #27  |
+|   Utilisation de lensymphony   |   Maxence   |  #26  |
+|     Arrangements musicaux      | Abderahmane |  #25  |
+|      Validation par email      |     Léo     |  #16  |
+|     Tableau de répartition     |    Nahel    |  #29  |
+
+
 
 
 
