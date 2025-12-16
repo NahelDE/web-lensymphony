@@ -8,9 +8,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+use Symfony\Component\Process\Process;
 
 class ArrangementController extends Controller
 {
+    /**
+     * Affiche le formulaire de création d'un arrangement pour une partition donnée.
+     */
     public function create(Partition $partition)
     {
         Gate::authorize('create', Arrangement::class);
@@ -18,33 +23,74 @@ class ArrangementController extends Controller
         return view('arrangements.create', compact('partition'));
     }
 
+    /**
+     * Enregistre le nouvel arrangement.
+     */
     public function store(Request $request, Partition $partition)
     {
         Gate::authorize('create', Arrangement::class);
 
         $validated = $request->validate([
-            'nom' => 'required|string|max:255',
+            'nom' => ['required', 'string', 'max:255',
+                Rule::unique('arrangements')->where(fn ($query) => $query->where('id_partition', $partition->id))],
             'description' => 'nullable|string',
-            'fichier_audio' => 'nullable|file|mimes:mp3,wav,ogg|max:10240',
         ]);
 
-        $path = null;
-        if ($request->hasFile('fichier_audio')) {
-            $path = $request->file('fichier_audio')->store('arrangements', 'public');
+        if (!$partition->fichier_musicxml || !Storage::disk('local')->exists($partition->fichier_musicxml)) {
+            return redirect()->back()->with('error', 'Le MusicXML de la partition est manquant. Impossible de générer l\'arrangement.');
         }
 
-        Arrangement::create([
-            'nom' => $validated['nom'],
-            'description' => $validated['description'] ?? null,
-            'fichier_audio' => $path,
-            'id_partition' => $partition->id,
-            'id_arrangeur' => Auth::id(),
-        ]);
+        $musicXmlPath = Storage::disk('local')->path($partition->fichier_musicxml);
+        $fileName = 'arrangement_' . uniqid() . '.wav';
+        $outputWavPath = Storage::disk('public')->path('arrangements/' . $fileName);
 
-        return redirect()->route('partitions.show', $partition)
-            ->with('success', 'Arrangement créé avec succès !');
+        Storage::disk('public')->makeDirectory('arrangements');
+
+        $command = [
+            'java',
+            '-jar',
+            env('LENSYMPHONY_JAR_PATH'),
+            'generate',
+            $musicXmlPath,
+            $outputWavPath
+        ];
+
+        $process = new Process($command);
+        $process->setTimeout(180);
+
+        try {
+            $process->run();
+
+            if (!$process->isSuccessful() || !file_exists($outputWavPath)) {
+                $errorOutput = $process->getErrorOutput();
+                throw new \Exception("Échec de la génération LenSymphony. Détails: " . $errorOutput);
+            }
+
+            Arrangement::create([
+                'nom' => $validated['nom'],
+                'description' => $validated['description'] ?? null,
+                'fichier_audio' => 'arrangements/' . $fileName,
+                'id_partition' => $partition->id,
+                'id_arrangeur' => Auth::id(),
+            ]);
+
+            return redirect()->route('partitions.show', $partition)
+                ->with('success', 'Arrangement créé et généré par LenSymphony avec succès !');
+
+        } catch (\Exception $exception) {
+            if (file_exists($outputWavPath)) {
+                unlink($outputWavPath);
+            }
+
+            return redirect()->back()
+                ->withInput()
+                ->with('error', "Échec de la génération LenSymphony : " . $exception->getMessage());
+        }
     }
 
+    /**
+     * Affiche le formulaire d'édition d'un arrangement.
+     */
     public function edit(Arrangement $arrangement)
     {
         Gate::authorize('update', $arrangement);
@@ -52,14 +98,18 @@ class ArrangementController extends Controller
         return view('arrangements.edit', compact('arrangement'));
     }
 
+    /**
+     * Met à jour un arrangement.
+     */
     public function update(Request $request, Arrangement $arrangement)
     {
         Gate::authorize('update', $arrangement);
 
         $validated = $request->validate([
-            'nom' => 'required|string|max:255',
+            'nom' => ['required', 'string', 'max:255',
+                Rule::unique('arrangements')->ignore($arrangement->id)->where(fn ($query) => $query->where('id_partition', $arrangement->id_partition))],
             'description' => 'nullable|string',
-            'fichier_audio' => 'nullable|file|mimes:mp3,wav,ogg|max:10240',
+            'fichier_audio' => 'nullable|file|mimes:mp3,wav,ogg|max:20480',
         ]);
 
         $dataToUpdate = [
@@ -67,12 +117,18 @@ class ArrangementController extends Controller
             'description' => $validated['description'],
         ];
 
+        // Gérer le remplacement ou la suppression de l'audio
         if ($request->hasFile('fichier_audio')) {
             if ($arrangement->fichier_audio && Storage::disk('public')->exists($arrangement->fichier_audio)) {
                 Storage::disk('public')->delete($arrangement->fichier_audio);
             }
+            $dataToUpdate['fichier_audio'] = $request->file('fichier_audio')->store('arrangement', 'public');
 
-            $dataToUpdate['fichier_audio'] = $request->file('fichier_audio')->store('arrangements', 'public');
+        } elseif ($request->boolean('delete_audio')) {
+            if ($arrangement->fichier_audio && Storage::disk('public')->exists($arrangement->fichier_audio)) {
+                Storage::disk('public')->delete($arrangement->fichier_audio);
+            }
+            $dataToUpdate['fichier_audio'] = null;
         }
 
         $arrangement->update($dataToUpdate);
@@ -81,6 +137,9 @@ class ArrangementController extends Controller
             ->with('success', 'Arrangement mis à jour avec succès !');
     }
 
+    /**
+     * Supprime un arrangement.
+     */
     public function destroy(Arrangement $arrangement)
     {
         Gate::authorize('delete', $arrangement);
@@ -89,80 +148,15 @@ class ArrangementController extends Controller
             Storage::disk('public')->delete($arrangement->fichier_audio);
         }
 
-        if ($arrangement->instruments()->exists()) {
-            $arrangement->instruments()->detach();
-        }
-
-        if ($arrangement->likes()->exists()) {
-            $arrangement->likes()->detach();
-        }
-
-        if ($arrangement->commentaires()->exists()) {
-            $arrangement->commentaires()->delete();
-        }
+        // Nettoyage des relations
+        if (method_exists($arrangement, 'instruments')) $arrangement->instruments()->detach();
+        if (method_exists($arrangement, 'likes')) $arrangement->likes()->detach();
+        if (method_exists($arrangement, 'commentaires')) $arrangement->commentaires()->delete();
 
         $partition = $arrangement->partition;
         $arrangement->delete();
 
         return redirect()->route('partitions.show', $partition)
             ->with('success', 'Arrangement supprimé avec succès.');
-    }
-
-    //like et com
-
-    public function show(Arrangement $arrangement)
-    {
-        $arrangement->load('commentaires.user', 'likes');
-
-        $likesCount = $arrangement->likes()->wherePivot('est_like', true)->count();
-        $dislikesCount = $arrangement->likes()->wherePivot('est_like', false)->count();
-
-        $userLiked = Auth::check()
-            ? $arrangement->likes()->where('id_user', Auth::id())->wherePivot('est_like', true)->exists()
-            : false;
-
-        $userDisliked = Auth::check()
-            ? $arrangement->likes()->where('id_user', Auth::id())->wherePivot('est_like', false)->exists()
-            : false;
-
-        return view('arrangements.show', compact(
-            'arrangement',
-            'likesCount',
-            'dislikesCount',
-            'userLiked',
-            'userDisliked'
-        ));
-    }
-
-    public function storeCommentaire(Request $request, Arrangement $arrangement)
-    {
-        $request->validate([
-            'titre' => 'required|string|max:100',
-            'contenu' => 'required|string',
-            'note' => 'required|numeric|between:0,5',
-        ]);
-
-        $arrangement->commentaires()->create([
-            'id_user' => Auth::id(),
-            'titre' => $request->titre,
-            'contenu' => $request->contenu,
-            'note' => $request->note,
-        ]);
-
-        return back()->with('success', 'Commentaire ajouté !');
-    }
-
-    public function like(Arrangement $arrangement)
-    {
-        $userId = Auth::id();
-        $arrangement->likes()->syncWithoutDetaching([$userId => ['est_like' => true]]);
-        return back();
-    }
-
-    public function dislike(Arrangement $arrangement)
-    {
-        $userId = Auth::id();
-        $arrangement->likes()->syncWithoutDetaching([$userId => ['est_like' => false]]);
-        return back();
     }
 }
