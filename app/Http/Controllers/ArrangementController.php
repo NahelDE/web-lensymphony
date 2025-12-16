@@ -115,11 +115,23 @@ class ArrangementController extends Controller
         $arrangement->load('commentaires.user', 'likes');
 
         $likesCount = $arrangement->likes()->wherePivot('est_like', true)->count();
+        $dislikesCount = $arrangement->likes()->wherePivot('est_like', false)->count();
+
         $userLiked = Auth::check()
             ? $arrangement->likes()->where('id_user', Auth::id())->wherePivot('est_like', true)->exists()
             : false;
 
-        return view('arrangements.show', compact('arrangement', 'likesCount', 'userLiked'));
+        $userDisliked = Auth::check()
+            ? $arrangement->likes()->where('id_user', Auth::id())->wherePivot('est_like', false)->exists()
+            : false;
+
+        return view('arrangements.show', compact(
+            'arrangement',
+            'likesCount',
+            'dislikesCount',
+            'userLiked',
+            'userDisliked'
+        ));
     }
 
     public function storeCommentaire(Request $request, Arrangement $arrangement)
@@ -140,19 +152,17 @@ class ArrangementController extends Controller
         return back()->with('success', 'Commentaire ajouté !');
     }
 
-    public function toggleLike(Arrangement $arrangement)
+    public function like(Arrangement $arrangement)
     {
         $userId = Auth::id();
+        $arrangement->likes()->syncWithoutDetaching([$userId => ['est_like' => true]]);
+        return back();
+    }
 
-        $exists = $arrangement->likes()->where('id_user', $userId)->exists();
-
-        if ($exists) {
-            $current = $arrangement->likes()->where('id_user', $userId)->first();
-            $arrangement->likes()->updateExistingPivot($userId, ['est_like' => !$current->pivot->est_like]);
-        } else {
-            $arrangement->likes()->attach($userId, ['est_like' => true]);
-        }
-
+    public function dislike(Arrangement $arrangement)
+    {
+        $userId = Auth::id();
+        $arrangement->likes()->syncWithoutDetaching([$userId => ['est_like' => false]]);
         return back();
     }
 }

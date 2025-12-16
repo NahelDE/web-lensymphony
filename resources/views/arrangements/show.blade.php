@@ -1,4 +1,4 @@
-<x-layout title="{{ $arrangement->nom }}">
+<x-layouts.app title="{{ $arrangement->nom }}">
     <div class="bg-white p-6 rounded shadow">
         <h1 class="text-2xl font-bold mb-2">{{ $arrangement->nom }}</h1>
         <p class="mb-2">Arrangeur : {{ $arrangement->arrangeur->name }}</p>
@@ -10,29 +10,29 @@
             </audio>
         @endif
 
-        <div class="mb-4">
+        <div class="mb-4 flex space-x-2">
             <form action="{{ route('arrangements.like', $arrangement) }}" method="POST">
                 @csrf
-                <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded">
-                    {{ $userLiked ? '❤️ Liked' : '🤍 Like' }} ({{ $likesCount }})
+                <button type="submit"
+                        class="px-4 py-2 rounded
+                {{ $userLiked === true ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-blue-100' }}">
+                    ❤️ Like ({{ $likesCount }})
+                </button>
+            </form>
+
+            <form action="{{ route('arrangements.dislike', $arrangement) }}" method="POST">
+                @csrf
+                <button type="submit"
+                        class="px-4 py-2 rounded
+                {{ $userLiked === false ? 'bg-red-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-red-100' }}">
+                    👎 Dislike ({{ $dislikesCount }})
                 </button>
             </form>
         </div>
 
-        <h2 class="text-xl font-semibold mb-2">Commentaires</h2>
-        <div class="mb-4">
-            @forelse($arrangement->commentaires as $commentaire)
-                <div class="border p-2 mb-2 rounded">
-                    <strong>{{ $commentaire->user->name }}</strong> ({{ $commentaire->note }}/5)
-                    <p class="font-semibold">{{ $commentaire->titre }}</p>
-                    <p>{{ $commentaire->contenu }}</p>
-                </div>
-            @empty
-                <p>Aucun commentaire pour l'instant.</p>
-            @endforelse
-        </div>
 
-        @auth
+
+    @auth
             <h3 class="text-lg font-semibold mb-2">Ajouter un commentaire</h3>
             <form action="{{ route('arrangements.commentaire.store', $arrangement) }}" method="POST" class="mb-4">
                 @csrf
@@ -43,4 +43,4 @@
             </form>
         @endauth
     </div>
-</x-layout>
+</x-layouts.app>

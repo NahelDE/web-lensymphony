@@ -47,8 +47,10 @@ Route::middleware('auth')->group(function () {
         ->name('arrangements.show');
     Route::post('/arrangements/{arrangement}/commentaire', [ArrangementController::class, 'storeCommentaire'])
         ->name('arrangements.commentaire.store');
-    Route::post('/arrangements/{arrangement}/like', [ArrangementController::class, 'toggleLike'])
+    Route::post('/arrangements/{arrangement}/like', [ArrangementController::class, 'like'])
         ->name('arrangements.like');
+    Route::post('/arrangements/{arrangement}/dislike', [ArrangementController::class, 'dislike'])
+        ->name('arrangements.dislike');
 });
 
 /* =======================
