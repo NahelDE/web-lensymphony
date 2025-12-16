@@ -34,15 +34,20 @@
                                 </a>
                             @endcan
 
-                            @can('delete', $partition)
-                                <form action="{{ route('partitions.destroy', $partition) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette partition ?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                @if ($partition->arrangements->isEmpty())
+                                    @can('delete', $partition)
+                                        <button onclick="document.getElementById('delete-modal-{{ $partition->id }}').classList.remove('hidden')"
+                                                type="button"
+                                                class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                            Supprimer
+                                        </button>
+                                    @endcan
+                                @else
+                                    <span title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
+                                          class="bg-red-300 text-white font-bold py-2 px-4 rounded cursor-not-allowed transition">
                                         Supprimer
-                                    </button>
-                                </form>
-                            @endcan
+                                    </span>
+                                @endif
                         </div>
                     </div>
 
@@ -75,6 +80,33 @@
                             <span class="text-gray-400 italic text-sm">Aucun fichier disponible</span>
                         @endif
                     </div>
+
+
+                    {{-- Liste des arrangements --}}
+                    <div class="mt-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-semibold">Arrangements associés</h3>
+
+                            {{-- Bouton Ajouter un arrangement (si autorisé) --}}
+                            @can('create', [App\Models\Arrangement::class, $partition])
+                                <a href="{{ route('arrangements.create', $partition) }}"
+                                   class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition">
+                                    Ajouter un arrangement
+                                </a>
+                            @endcan
+                        </div>
+
+                        @if($partition->arrangements->count() > 0)
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                @foreach($partition->arrangements as $arrangement)
+                                    <x-card-arrangement :arrangement="$arrangement" />
+                                @endforeach
+                            </div>
+                        @else
+                            <p class="text-gray-500 italic">Aucun arrangement associé pour cette partition.</p>
+                        @endif
+                    </div>
+
 
                     <div class="mt-8 pt-6 border-t border-gray-200">
                         <a href="{{ route('partitions.index') }}" class="text-gray-600 hover:text-gray-900 font-medium flex items-center">

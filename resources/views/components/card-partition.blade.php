@@ -53,27 +53,25 @@
             </a>
 
             <div class="flex space-x-3">
-
-                @can('update', $partition)
-                    <a href="{{ route('partitions.edit', $partition) }}"
-                       class="text-yellow-600 hover:text-yellow-800 text-sm font-medium">
-                        Modifier
-                    </a>
-                @endcan
-
-                @can('delete', $partition)
-                    <form action="{{ route('partitions.destroy', $partition) }}"
-                          method="POST"
-                          onsubmit="return confirm('Voulez-vous vraiment supprimer cette partition ?');">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit"
-                                class="text-red-600 hover:text-red-800 text-sm font-medium">
-                            Supprimer
-                        </button>
-                    </form>
-                @endcan
-
+                    @if ($partition->arrangements->isEmpty())
+                        @can('delete', $partition)
+                            <form action="{{ route('partitions.destroy', $partition) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Voulez-vous vraiment supprimer cette partition ?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                    Supprimer
+                                </button>
+                            </form>
+                        @endcan
+                    @else
+                        {{-- Afficher un bouton désactivé ou un texte pour indiquer pourquoi la suppression est impossible --}}
+                        <span class="text-gray-400 text-sm font-medium cursor-not-allowed" title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s).">
+                        Supprimer
+                    </span>
+                    @endif
             </div>
         </div>
 

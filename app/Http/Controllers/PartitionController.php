@@ -7,28 +7,53 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class PartitionController extends Controller
 {
     /**
-     * Affiche la liste (publique).
+     * Affiche la liste des partitions avec filtrage complet.
      */
     public function index(Request $request)
     {
+        // Initialisation de la requête avec la relation créateur pour éviter les problèmes N+1
         $query = Partition::with('createur');
 
-        if ($request->routeIs('accueil')) {
-            $partitions = $query->latest('date_creation')->take(6)->get();
-            return view('statics.accueil', compact('partitions'));
+        // --- LOGIQUE DE FILTRAGE ---
+
+        // Filtrage par nom de la partition (Titre)
+        if ($request->filled('search')) {
+            $query->where('nom', 'like', '%' . $request->search . '%');
         }
 
-        $partitions = $query->latest('date_creation')->get();
+        // Filtrage par catégorie (Genre)
+        if ($request->filled('categorie')) {
+            $query->where('categorie', $request->categorie);
+        }
 
-        return view('partitions.index', compact('partitions'));
+        // Filtrage par compositeur (recherche dans le nom de l'utilisateur lié)
+        if ($request->filled('compositeur')) {
+            $query->whereHas('createur', function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->compositeur . '%');
+            });
+        }
+
+
+
+        // Pagination à 9 éléments par page pour que ce soit plus beau, en vrai ça rend bcp mieux
+        // withQueryString() permet de conserver les filtres lors du changement de page du coup
+        $partitions = $query->latest('date_creation')->paginate(9)->withQueryString();
+
+        // Récupération des catégories uniques pour le menu déroulant du filtre
+        $categories = Partition::whereNotNull('categorie')
+            ->distinct()
+            ->pluck('categorie');
+
+        return view('partitions.index', compact('partitions', 'categories'));
     }
 
     /**
-     * Affiche une seule partition.
+     * Affiche les détails d'une seule partition.
      */
     public function show(Partition $partition)
     {
@@ -36,7 +61,7 @@ class PartitionController extends Controller
     }
 
     /**
-     * Affiche le formulaire de création.
+     * Affiche le formulaire de création (réservé aux utilisateurs autorisés).
      */
     public function create()
     {
@@ -46,7 +71,7 @@ class PartitionController extends Controller
     }
 
     /**
-     * Enregistre la nouvelle partition.
+     * Enregistre une nouvelle partition en base de données.
      */
     public function store(Request $request)
     {
@@ -88,7 +113,7 @@ class PartitionController extends Controller
     }
 
     /**
-     * Met à jour la partition.
+     * Met à jour les informations d'une partition.
      */
     public function update(Request $request, Partition $partition)
     {
@@ -108,6 +133,7 @@ class PartitionController extends Controller
         ];
 
         if ($request->hasFile('fichier_musicxml')) {
+            // Suppression de l'ancien fichier si un nouveau est uploadé
             if ($partition->fichier_musicxml && Storage::disk('public')->exists($partition->fichier_musicxml)) {
                 Storage::disk('public')->delete($partition->fichier_musicxml);
             }
@@ -123,7 +149,7 @@ class PartitionController extends Controller
     }
 
     /**
-     * Supprime la partition.
+     * Supprime une partition et son fichier associé.
      */
     public function destroy(Partition $partition)
     {
@@ -136,22 +162,19 @@ class PartitionController extends Controller
         $partition->delete();
 
         return redirect()->route('partitions.index')
-            ->with('success', 'Partition supprimée.');
+            ->with('success', 'Partition supprimée avec succès.');
     }
+
     /**
-     * Télécharge le fichier MusicXML associé.
+     * Gère le téléchargement du fichier MusicXML.
      */
     public function download(Partition $partition)
     {
-        if (!$partition->fichier_musicxml) {
-            return back()->withErrors(['msg' => 'Aucun fichier n\'est associé à cette partition.']);
-        }
-
-        if (!Storage::disk('public')->exists($partition->fichier_musicxml)) {
+        if (!$partition->fichier_musicxml || !Storage::disk('public')->exists($partition->fichier_musicxml)) {
             return back()->withErrors(['msg' => 'Le fichier est introuvable sur le serveur.']);
         }
 
-        $nomFichier = \Illuminate\Support\Str::slug($partition->nom) . '.musicxml';
+        $nomFichier = Str::slug($partition->nom) . '.musicxml';
 
         return Storage::disk('public')->download($partition->fichier_musicxml, $nomFichier);
     }
