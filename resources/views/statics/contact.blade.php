@@ -12,7 +12,7 @@
                         Nom
                     </label>
                     <input type="text"
-                           class="w-full border rounded-md p-2"
+                           class="w-full border rounded-md p-2 bg-gray-300 text-gray-700"
                            placeholder="Votre nom">
                 </div>
 
@@ -21,7 +21,7 @@
                         Adresse e-mail
                     </label>
                     <input type="email"
-                           class="w-full border rounded-md p-2"
+                           class="w-full border rounded-md p-2 bg-gray-300 text-gray-700"
                            placeholder="exemple@email.com">
                 </div>
 
@@ -30,7 +30,7 @@
                         Message
                     </label>
                     <textarea rows="4"
-                              class="w-full border rounded-md p-2"
+                              class="w-full border rounded-md p-2 bg-gray-300 text-gray-700"
                               placeholder="Votre message..."></textarea>
                 </div>
 

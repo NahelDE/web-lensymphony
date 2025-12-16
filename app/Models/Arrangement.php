@@ -38,14 +38,14 @@ class Arrangement extends Model
     public function instruments(): BelongsToMany
     {
         return $this->belongsToMany(Instrument::class, 'piste', 'id_arrangement', 'id_instrument')
-            ->withPivot('numero_piste') // Champ pivot
+            ->withPivot('numero_piste')
             ->withTimestamps();
     }
 
     public function likes(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'like', 'id_arrangement', 'id_user')
-            ->withPivot('est_like') // Champ pivot (true/false)
+            ->withPivot('est_like')
             ->withTimestamps();
     }
 }
