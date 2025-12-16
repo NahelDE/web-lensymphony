@@ -53,7 +53,7 @@
         Commencez votre expérience musicale
     </h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
         <x-card title="Découvrir les partitions">
             <p class="text-gray-600 dark:text-gray-400">
