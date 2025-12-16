@@ -1,4 +1,4 @@
-<x-layouts.app title="{{ Auth::user()->name }} - Profil">
+<x-layouts.app>
 
     <div class="py-10">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
@@ -12,10 +12,19 @@
                     {{-- En-tête du Profil --}}
                     <div class="flex items-center space-x-4 border-b border-indigo-700/50 pb-6 mb-6">
 
-                        {{-- Avatar --}}
-                        <div class="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center text-white text-2xl font-bold border-4 border-indigo-500 shadow-xl shadow-indigo-500/50">
-                            {{ substr(Auth::user()->name, 0, 1) }}
+                        {{-- BLOC AVATAR D'AFFICHAGE (CORRIGÉ) --}}
+                        <div class="w-16 h-16 rounded-full flex items-center justify-center border-4 border-indigo-500 shadow-xl shadow-indigo-500/50 overflow-hidden flex-shrink-0">
+                            @if (Auth::user()->profile_photo_path)
+                                {{-- Si une image de profil est définie (on assume que profile_photo_url est un accesseur) --}}
+                                <img src="{{ Auth::user()->profile_photo_url }}" alt="Photo de profil de {{ Auth::user()->name }}" class="object-cover h-full w-full">
+                            @else
+                                {{-- Sinon, afficher la lettrine --}}
+                                <div class="w-full h-full bg-indigo-600 flex items-center justify-center text-white text-2xl font-bold uppercase">
+                                    {{ substr(Auth::user()->name, 0, 1) }}
+                                </div>
+                            @endif
                         </div>
+                        {{-- FIN BLOC AVATAR D'AFFICHAGE --}}
 
                         <div>
                             <h1 class="text-3xl font-extrabold text-white">
@@ -61,7 +70,7 @@
 
                 {{-- Section Actions --}}
                 <div class="p-6 sm:px-10 py-6 bg-gray-800 flex justify-end">
-                    <a href="{{ url('profile/edit') }}"
+                    <a href="{{ route('profile.edit') }}"
                        class="px-6 py-2 border border-transparent text-base font-bold rounded-full text-white bg-indigo-600 hover:bg-indigo-700 transition duration-150 ease-in-out transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
                         Modifier le Profil
                     </a>

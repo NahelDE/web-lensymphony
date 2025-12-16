@@ -7,7 +7,7 @@
     <div class="bg-gray-900/90 backdrop-blur-sm p-10 rounded-3xl border border-gray-700 w-full max-w-md mx-auto">
 
         <div class="text-center mb-10">
-            <h1 class="text-3xl font-extrabold text-white mb-2 leading-tight">
+            <h1 class="text-3xl font-extrabold text-gray-800 mb-2 leading-tight">
                 Connectez-vous à <span class="text-indigo-400">LenSymphony</span>
             </h1>
         </div>
