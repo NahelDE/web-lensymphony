@@ -26,8 +26,11 @@ class ProfileController extends Controller
      */
     public function edit()
     {
-        return view('users.edit');
+        return view('users.edit', [
+            'user' => Auth::user(),
+        ]);
     }
+
 
     /**
      * Met à jour le profil de l'utilisateur, incluant la photo de profil.
