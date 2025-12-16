@@ -181,6 +181,17 @@ arrangement "1" -- "*" piste : id_arrangement
 instrument "1" -- "*" piste : id_instrument
 @enduml
 ```
+# Lien tags 
+## Jalon 1:
+https://gitlab.univ-artois.fr/leo_leconte/weblensymphony/-/tags/sprint-1-complete
+## Jalon 2:
+https://gitlab.univ-artois.fr/leo_leconte/weblensymphony/-/tags/sprint-2-completed
+## Jalon 3:
+https://gitlab.univ-artois.fr/leo_leconte/weblensymphony/-/tags/sprint-3-completed
+## Jalon 4:
+https://gitlab.univ-artois.fr/leo_leconte/weblensymphony/-/tags/sprint-4-completed
+
+
 
 # Tableau de répartition des tâches Jalon 1:
 |                      Tâche                       |     Membre      | Issue |
@@ -217,7 +228,7 @@ instrument "1" -- "*" piste : id_instrument
 |        Tableau de répartition         |    Nahel    |  #23  |
 |    Champs pdf et xml téléversable     |    Nahel    |  #24  |
 
-# Tableau de répartition des tâches Jalon 3:
+# Tableau de répartition des tâches Jalon 4:
 |             Tâche              |   Membre    | Issue |
 |:------------------------------:|:-----------:|:-----:|
 |        Commentaire/Like        |    Nahel    |  #28  |
@@ -225,7 +236,7 @@ instrument "1" -- "*" piste : id_instrument
 |   Utilisation de lensymphony   |   Maxence   |  #26  |
 |     Arrangements musicaux      | Abderahmane |  #25  |
 |      Validation par email      |     Léo     |  #16  |
-|     Tableau de répartition     |    Nahel    |  #29  |
+|Tableau de répartition/readme   | Nahel & Léo |  #29  |
 
 
 
