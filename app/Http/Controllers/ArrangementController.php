@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Symfony\Component\Process\Process;
 
 class ArrangementController extends Controller
 {
@@ -23,7 +24,7 @@ class ArrangementController extends Controller
     }
 
     /**
-     * Enregistre le nouvel arrangements.
+     * Enregistre le nouvel arrangement.
      */
     public function store(Request $request, Partition $partition)
     {
@@ -40,7 +41,6 @@ class ArrangementController extends Controller
         }
 
         $musicXmlPath = Storage::disk('local')->path($partition->fichier_musicxml);
-
         $fileName = 'arrangement_' . uniqid() . '.wav';
         $outputWavPath = Storage::disk('public')->path('arrangements/' . $fileName);
 
@@ -49,7 +49,7 @@ class ArrangementController extends Controller
         $command = [
             'java',
             '-jar',
-            '/chemin/absolu/vers/LenSymphony.jar',
+            env('LENSYMPHONY_JAR_PATH'),
             'generate',
             $musicXmlPath,
             $outputWavPath
@@ -62,16 +62,14 @@ class ArrangementController extends Controller
             $process->run();
 
             if (!$process->isSuccessful() || !file_exists($outputWavPath)) {
-                // Capturer l'erreur de sortie pour le débogage
                 $errorOutput = $process->getErrorOutput();
-
                 throw new \Exception("Échec de la génération LenSymphony. Détails: " . $errorOutput);
             }
 
             Arrangement::create([
                 'nom' => $validated['nom'],
                 'description' => $validated['description'] ?? null,
-                'fichier_audio' => 'arrangements/' . $fileName, // Chemin relatif stocké
+                'fichier_audio' => 'arrangements/' . $fileName,
                 'id_partition' => $partition->id,
                 'id_arrangeur' => Auth::id(),
             ]);
@@ -91,28 +89,25 @@ class ArrangementController extends Controller
     }
 
     /**
-     * Affiche le formulaire d'édition d'un arrangements.
+     * Affiche le formulaire d'édition d'un arrangement.
      */
     public function edit(Arrangement $arrangement)
     {
-        // Vérification des permissions
         Gate::authorize('update', $arrangement);
 
         return view('arrangements.edit', compact('arrangement'));
     }
 
     /**
-     * Met à jour un arrangements.
+     * Met à jour un arrangement.
      */
     public function update(Request $request, Arrangement $arrangement)
     {
-        // Vérification des permissions
         Gate::authorize('update', $arrangement);
 
-        // Validation
         $validated = $request->validate([
             'nom' => ['required', 'string', 'max:255',
-                Rule::unique('arrangement')->ignore($arrangement->id)->where(fn ($query) => $query->where('id_partition', $arrangement->id_partition))],
+                Rule::unique('arrangements')->ignore($arrangement->id)->where(fn ($query) => $query->where('id_partition', $arrangement->id_partition))],
             'description' => 'nullable|string',
             'fichier_audio' => 'nullable|file|mimes:mp3,wav,ogg|max:20480',
         ]);
@@ -122,11 +117,13 @@ class ArrangementController extends Controller
             'description' => $validated['description'],
         ];
 
+        // Gérer le remplacement ou la suppression de l'audio
         if ($request->hasFile('fichier_audio')) {
             if ($arrangement->fichier_audio && Storage::disk('public')->exists($arrangement->fichier_audio)) {
                 Storage::disk('public')->delete($arrangement->fichier_audio);
             }
             $dataToUpdate['fichier_audio'] = $request->file('fichier_audio')->store('arrangement', 'public');
+
         } elseif ($request->boolean('delete_audio')) {
             if ($arrangement->fichier_audio && Storage::disk('public')->exists($arrangement->fichier_audio)) {
                 Storage::disk('public')->delete($arrangement->fichier_audio);
@@ -141,7 +138,7 @@ class ArrangementController extends Controller
     }
 
     /**
-     * Supprime un arrangements. (Pas de changement, c'était déjà correct)
+     * Supprime un arrangement.
      */
     public function destroy(Arrangement $arrangement)
     {
@@ -151,6 +148,7 @@ class ArrangementController extends Controller
             Storage::disk('public')->delete($arrangement->fichier_audio);
         }
 
+        // Nettoyage des relations
         if (method_exists($arrangement, 'instruments')) $arrangement->instruments()->detach();
         if (method_exists($arrangement, 'likes')) $arrangement->likes()->detach();
         if (method_exists($arrangement, 'commentaires')) $arrangement->commentaires()->delete();
