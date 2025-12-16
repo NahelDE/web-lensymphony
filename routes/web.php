@@ -52,6 +52,8 @@ Route::middleware('auth')->group(function () {
         ->name('arrangements.like');
     Route::post('/arrangements/{arrangement}/dislike', [ArrangementController::class, 'dislike'])
         ->name('arrangements.dislike');
+    Route::post('/arrangements/{arrangement}/generate', [ArrangementController::class, 'generate'])
+        ->name('arrangements.generate');
 
     /* =======================
      * COMMENTAIRES CRUD

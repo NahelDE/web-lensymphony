@@ -22,6 +22,34 @@
             @endif
         </div>
 
+        {{-- Formulaire de génération (restauré) --}}
+        <div class="mb-6">
+            <h3 class="font-semibold">Générer le WAV (LenSymphony)</h3>
+
+            @can('update', $arrangement)
+                <form id="generate-form" action="{{ route('arrangements.generate', $arrangement) }}" method="POST" class="space-y-3">
+                    @csrf
+
+                    @if(isset($instrumentsList) && $instrumentsList->count())
+                        <p class="text-sm text-gray-600">Sélectionnez les instruments à utiliser (maintenez Ctrl/Cmd pour multiple)</p>
+                        <select name="instruments[]" id="instruments-select" multiple class="w-full border rounded p-2">
+                            @foreach($instrumentsList as $inst)
+                                <option value="{{ $inst->nom }}">{{ $inst->nom }}</option>
+                            @endforeach
+                        </select>
+                    @else
+                        <p class="text-sm text-gray-600">Aucun instrument configuré. Vous pouvez générer sans instrument ou configurer des instruments dans l'administration.</p>
+                    @endif
+
+                    <div class="flex items-center space-x-3">
+                        <button id="generate-btn" type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded">Générer</button>
+                        <div id="generate-spinner" class="hidden text-sm text-gray-600">⏳ Génération en cours...</div>
+                        <a href="{{ route('partitions.show', $arrangement->partition) }}" class="text-gray-600 hover:text-gray-900 px-4 py-2">Retour</a>
+                    </div>
+                </form>
+            @endcan
+        </div>
+
         {{-- Likes / Dislikes --}}
         <div class="mb-4 flex space-x-2">
             <form action="{{ route('arrangements.like', $arrangement) }}" method="POST">
