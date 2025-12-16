@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartitionController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ArrangementController;
 
 Route::middleware('auth')->group(function () {
 
@@ -20,6 +21,14 @@ Route::middleware('auth')->group(function () {
     Route::put('/partitions/{partition}', [PartitionController::class, 'update'])->name('partitions.update');
 
     Route::delete('/partitions/{partition}', [PartitionController::class, 'destroy'])->name('partitions.destroy');
+
+    Route::get('/partitions/{partition}/arrangements/create', [ArrangementController::class, 'create'])->name('arrangements.create');
+    Route::post('/partitions/{partition}/arrangements', [ArrangementController::class, 'store'])->name('arrangements.store');
+
+    Route::get('/arrangements/{arrangement}/edit', [ArrangementController::class, 'edit'])->name('arrangements.edit');
+    Route::put('/arrangements/{arrangement}', [ArrangementController::class, 'update'])->name('arrangements.update');
+
+    Route::delete('/arrangements/{arrangement}', [ArrangementController::class, 'destroy'])->name('arrangements.destroy');
 });
 
 Route::get('/', [PartitionController::class, 'index'])->name('accueil');
