@@ -1,4 +1,4 @@
-<x-layouts.app>
+<x-layouts.app title="Modification">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('Modifier la partition') }} : {{ $partition->titre ?? $partition->nom }}

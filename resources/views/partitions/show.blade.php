@@ -1,4 +1,4 @@
-<x-layouts.app>
+<x-layouts.app title="Vue d'une partition">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{-- On gère les deux noms de colonnes possibles pour éviter les erreurs --}}
