@@ -32,6 +32,8 @@
 
                             @php
                                 $modalId = 'delete-' . \Illuminate\Support\Str::kebab(class_basename($partition)) . '-modal-' . $partition->id;
+                                $hasArrangements = !$partition->arrangements->isEmpty();
+                                $canDelete = auth()->user() ? auth()->user()->can('delete', $partition) : false;
                             @endphp
 
                             @can('update', $partition)
@@ -41,31 +43,26 @@
                                 </a>
                             @endcan
 
-                            @if ($partition->arrangements->isEmpty())
-                                @can('delete', $partition)
-                                    {{-- 1. Bouton qui Ouvre la Modale --}}
-                                    <button onclick="document.getElementById('{{ $modalId }}').classList.remove('hidden')"
-                                            type="button"
-                                            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
-                                        Supprimer
-                                    </button>
-                                @endcan
-                            @else
-                                @can('delete', $partition)
-                                    {{-- Bouton Désactivé (maintenu en <button> pour accessibilité) --}}
-                                    <button disabled aria-disabled="true"
-                                            title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
-                                            class="bg-red-300 text-gray-700 font-bold py-2 px-4 rounded cursor-not-allowed transition pointer-events-none">
-                                        Supprimer
-                                    </button>
-                                @endcan
+                            @if(!$hasArrangements && $canDelete)
+                                {{-- Bouton qui Ouvre la Modale --}}
+                                <button onclick="document.getElementById('{{ $modalId }}').classList.remove('hidden')"
+                                        type="button"
+                                        class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                    Supprimer
+                                </button>
+
+                            @elseif($hasArrangements && $canDelete)
+                                {{-- Bouton Désactivé (maintenu en <button> pour accessibilité) --}}
+                                <button disabled aria-disabled="true"
+                                        title="Impossible de supprimer : la partition a {{ $partition->arrangements->count() }} arrangement(s) associé(s)."
+                                        class="bg-red-300 text-gray-700 font-bold py-2 px-4 rounded cursor-not-allowed transition pointer-events-none">
+                                    Supprimer
+                                </button>
                             @endif
 
                             {{-- Ne rendre la modale que si l'utilisateur peut supprimer ET si la partition n'a pas d'arrangements --}}
-                            @if($partition->arrangements->isEmpty())
-                                @can('delete', $partition)
-                                    <x-modales.delete-modale :partition="$partition" id="{{ $modalId }}" />
-                                @endcan
+                            @if(!$hasArrangements && $canDelete)
+                                <x-modales.delete-modale :partition="$partition" id="{{ $modalId }}" />
                             @endif
                         </div>
                     </div>
@@ -89,7 +86,7 @@
 
                         {{-- Bouton MusicXML --}}
                         <a href="{{ $musicxmlHref }}" class="{{ $musicxmlClass }}" @if(!$hasMusicxml) aria-disabled="true" @endif>
-                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>
@@ -98,7 +95,7 @@
 
                         {{-- Bouton PDF (toujours affiché) --}}
                         <a href="{{ $pdfHref }}" class="{{ $pdfClass }}" @if(!$hasPdf) aria-disabled="true" @endif>
-                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>
