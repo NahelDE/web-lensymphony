@@ -67,3 +67,5 @@ Route::get('/partitions', [PartitionController::class, 'index'])->name('partitio
 // ⚠️ Cette route capture tout ce qui ressemble à /partitions/{quelquechose}
 // C'est pourquoi on la met tout à la fin, après /partitions/create
 Route::get('/partitions/{partition}', [PartitionController::class, 'show'])->name('partitions.show');
+// Télécharger le fichier MusicXML
+Route::get('/partitions/{partition}/download', [PartitionController::class, 'download'])->name('partitions.download');
