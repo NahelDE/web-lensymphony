@@ -13,7 +13,7 @@
             </h2>
             <p class="mt-2 text-gray-700">
                 {{-- Utilisation de total() pour afficher le nombre réel de résultats filtrés --}}
-                Retrouvez la liste des {{ $partitions instanceof \Illuminate\Pagination\LengthAwarePaginator ? $partitions->total() : $partitions->count() }} partitions disponibles.
+                Retrouvez la liste des partitions disponibles.
             </p>
         </div>
 
