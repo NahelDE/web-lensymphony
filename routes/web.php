@@ -38,6 +38,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/arrangements/{arrangement}', [ArrangementController::class, 'update'])->name('arrangements.update');
     Route::delete('/arrangements/{arrangement}', [ArrangementController::class, 'destroy'])->name('arrangements.destroy');
 
+    // Arrangements, commentaires, et likes
     Route::get('/arrangements/{arrangement}', [ArrangementController::class, 'show'])
         ->name('arrangements.show');
     Route::post('/arrangements/{arrangement}/commentaire', [ArrangementController::class, 'storeCommentaire'])
@@ -46,6 +47,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('arrangements.like');
     Route::post('/arrangements/{arrangement}/dislike', [ArrangementController::class, 'dislike'])
         ->name('arrangements.dislike');
+
+    // Commentaires
+    Route::get('/commentaires/{commentaire}/edit', [CommentaireController::class, 'edit'])
+        ->name('commentaires.edit');
+    Route::put('/commentaires/{commentaire}', [CommentaireController::class, 'update'])
+        ->name('commentaires.update');
+    Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])
+        ->name('commentaires.destroy');
 });
 
 
