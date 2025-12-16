@@ -43,6 +43,6 @@ class FortifyServiceProvider extends ServiceProvider
             return view('auth.reset-password', ['request' => $request]);
         });
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
-
+        Fortify::verifyEMailView(function () {return view('auth.verify-email');});
     }
 }
