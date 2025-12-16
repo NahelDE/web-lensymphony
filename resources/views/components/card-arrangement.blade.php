@@ -63,6 +63,32 @@
             </label>
         </div>
     </div>
+
+    {{-- Bouton GÉNÉRER (s'affiche si le fichier audio est manquant et si on a les permissions) --}}
+    @if (!$arrangement->fichier_audio)
+        @can('update', $arrangement)
+            @if(isset($instrumentsList) && $instrumentsList->count() > 0)
+                {{-- Formulaire avec sélection d'instruments pour la génération --}}
+                <form action="{{ route('arrangements.generate', $arrangement) }}" method="POST" class="w-full sm:w-auto flex items-center space-x-2">
+                    @csrf
+                    <select name="instruments[]" multiple class="border rounded px-2 py-1 text-sm bg-white">
+                        @foreach($instrumentsList as $inst)
+                            <option value="{{ $inst->nom }}">{{ $inst->nom }}</option>
+                        @endforeach
+                    </select>
+                    <button type="submit"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded transition w-full sm:w-auto font-medium">
+                        Générer (LenSymphony)
+                    </button>
+                </form>
+            @else
+                {{-- Rediriger vers la page détail pour choisir des options --}}
+                <a href="{{ route('arrangements.show', $arrangement) }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded transition w-full sm:w-auto font-medium text-center">
+                    Générer (LenSymphony)
+                </a>
+            @endif
+        @endcan
+    @endif
 </div>
 
 <x-modales.delete-modale
